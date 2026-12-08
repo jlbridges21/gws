@@ -8,7 +8,8 @@ import { formatDateTime, formatRelative } from '@/lib/format';
 import { siteUrl } from '@/lib/env';
 import { buttonVariants } from '@/components/ui/button';
 import { VersionBadge } from '@/components/cms/version-badge';
-import { CreateDraftButton, ImportOriginalButton } from './overview-actions';
+import { AddRedesignDraftButton, CreateDraftButton, ImportOriginalButton } from './overview-actions';
+import { REDESIGN_DRAFT_NAME } from '@/content/redesign/build';
 import { ScaledPreview } from '@/components/cms/scaled-preview';
 
 export const metadata: Metadata = { title: 'Sites' };
@@ -33,7 +34,8 @@ export default async function SitesOverviewPage() {
     );
   }
 
-  const featured = drafts[0] ?? null;
+  const redesign = drafts.find((d) => d.name === REDESIGN_DRAFT_NAME) ?? null;
+  const featured = redesign ?? drafts[0] ?? null;
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-white px-5 py-4">
@@ -49,6 +51,16 @@ export default async function SitesOverviewPage() {
           <CreateDraftButton variant="outline" />
         </div>
       </div>
+
+      {!versions.some((v) => v.name === REDESIGN_DRAFT_NAME && v.status !== 'archived') && (
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-dashed border-primary/30 bg-primary/5 px-5 py-4">
+          <div className="min-w-0">
+            <h2 className="text-sm font-semibold">Website 2.0 — modern redesign</h2>
+            <p className="mt-0.5 max-w-2xl text-sm text-slate-600">A redesigned website with motion, before-and-after sliders, refreshed copy and 25 new local SEO articles for Tupelo and Oxford. It’s added as a draft — nothing changes on the live website until you publish it.</p>
+          </div>
+          <AddRedesignDraftButton />
+        </div>
+      )}
 
       <div className={featured ? 'grid gap-6 xl:grid-cols-2' : 'grid gap-6'}>
         <PreviewCard
@@ -66,7 +78,7 @@ export default async function SitesOverviewPage() {
             subtitle={`Draft — not published. Edited ${formatRelative(featured.updatedAt, tz)}${featured.updatedBy ? ` by ${featured.updatedBy}` : ''}.`}
             src={`/admin/preview/${featured.id}?editor=1`}
             openHref={`/admin/preview/${featured.id}`}
-            openLabel="Open full preview"
+            openLabel="Open live preview"
             actions={<Link href={`/admin/sites/content?version=${featured.id}`} className={buttonVariants({ variant: 'outline', size: 'sm' })}><Pencil /> Edit draft</Link>}
           />
         )}
@@ -87,7 +99,7 @@ export default async function SitesOverviewPage() {
                   <p className="truncate text-sm font-medium">{d.name}</p>
                   <p className="text-xs text-slate-500">Edited {formatRelative(d.updatedAt, tz)}{d.updatedBy ? ` by ${d.updatedBy}` : ''}</p>
                 </div>
-                <a href={`/admin/preview/${d.id}`} target="_blank" rel="noreferrer" className={buttonVariants({ variant: 'ghost', size: 'sm' })}><Eye /> Preview</a>
+                <a href={`/admin/preview/${d.id}`} target="_blank" rel="noreferrer" className={buttonVariants({ variant: 'ghost', size: 'sm' })}><Eye /> Open live preview</a>
                 <Link href={`/admin/sites/content?version=${d.id}`} className={buttonVariants({ variant: 'outline', size: 'sm' })}>Edit</Link>
               </li>
             ))}

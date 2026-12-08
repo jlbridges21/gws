@@ -3,11 +3,11 @@
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { toast } from 'sonner';
-import { Plus } from 'lucide-react';
+import { Plus, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { createDraft, importOriginalWebsite } from './versions/actions';
+import { createDraft, createRedesignDraft, importOriginalWebsite } from './versions/actions';
 
 export function CreateDraftButton({ variant = 'ghost' }: { variant?: 'ghost' | 'default' | 'outline' }) {
   const router = useRouter();
@@ -45,5 +45,16 @@ export function ImportOriginalButton() {
       const r = await importOriginalWebsite();
       if (r.ok) { toast.success('Website imported'); router.refresh(); } else toast.error(r.error);
     })}>{busy ? 'Importing…' : 'Import original website'}</Button>
+  );
+}
+
+export function AddRedesignDraftButton() {
+  const router = useRouter();
+  const [busy, start] = useTransition();
+  return (
+    <Button disabled={busy} onClick={() => start(async () => {
+      const r = await createRedesignDraft();
+      if (r.ok) { toast.success(r.message ?? 'Modern redesign added as a draft'); router.refresh(); } else toast.error(r.error);
+    })}><Sparkles /> {busy ? 'Building the redesign…' : 'Add the modern redesign draft'}</Button>
   );
 }

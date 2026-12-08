@@ -28,8 +28,10 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  const onAppHost = !!APP_HOST && host === APP_HOST;
-  const onPublicProdHost = IS_PROD && !!SITE_HOST && host === SITE_HOST;
+  // Only a dedicated app hostname is platform-only. When the website and the platform share one
+  // hostname (e.g. before the custom domains are connected), both are served from it.
+  const onAppHost = !!APP_HOST && APP_HOST !== SITE_HOST && host === APP_HOST;
+  const onPublicProdHost = IS_PROD && !!SITE_HOST && SITE_HOST !== APP_HOST && host === SITE_HOST;
 
   if (onAppHost && !isAdminPath && !pathname.startsWith('/api/')) {
     // The app subdomain serves only the platform.

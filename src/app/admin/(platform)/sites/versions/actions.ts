@@ -138,3 +138,37 @@ export async function importOriginalWebsite(): Promise<ActionResult> {
   revalidateSite();
   return ok(undefined, 'Original website imported');
 }
+
+/**
+ * Adds the "Website 2.0 — modern redesign" as a DRAFT built from the live website
+ * (same as `npm run draft:redesign`). Never publishes; refuses if it already exists.
+ */
+export async function createRedesignDraft(): Promise<ActionResult<{ id: string }>> {
+  const member = await assertMember();
+  const supabase = await createClient();
+  const { buildRedesign, REDESIGN_DRAFT_NAME } = await import('@/content/redesign/build');
+  const { data: existing } = await supabase.from('website_versions').select('id').eq('name', REDESIGN_DRAFT_NAME).eq('kind', 'draft').neq('status', 'archived').limit(1).maybeSingle();
+  if (existing) return ok({ id: existing.id }, 'The modern redesign draft already exists.');
+
+  const { data: state } = await supabase.from('site_state').select('active_version_id').eq('id', 1).single();
+  const sourceId = state?.active_version_id ?? null;
+  let base: unknown;
+  if (sourceId) {
+    const { data: src } = await supabase.from('website_versions').select('content').eq('id', sourceId).single();
+    base = src?.content;
+  }
+  if (!base) base = (await import('@/content/seed')).seedContent;
+  const content = parseContent(JSON.parse(JSON.stringify(buildRedesign(parseContent(base)))));
+  const errors = validateForPublish(content).filter((i) => i.severity === 'error');
+  if (errors.length) return fail('The redesign could not be built from the current website content.');
+
+  const { data, error } = await supabase
+    .from('website_versions')
+    .insert({ name: REDESIGN_DRAFT_NAME, kind: 'draft', status: 'draft', content: content as unknown as Json, schema_version: CONTENT_SCHEMA_VERSION, source_version_id: sourceId, created_by: member.id, updated_by: member.id })
+    .select('id')
+    .single();
+  if (error || !data) return fail(friendlyDbError(error));
+  await logActivity(supabase, { type: 'website.draft_created', summary: `Created draft "${REDESIGN_DRAFT_NAME}" (not published)`, entityType: 'website_version', entityId: data.id, actorId: member.id, details: { sourceVersionId: sourceId } });
+  revalidatePath('/admin/sites', 'layout');
+  return ok({ id: data.id }, 'Modern redesign added as a draft');
+}
