@@ -1,0 +1,32 @@
+{
+  "title": "404 - Page Not Found",
+  "description": null,
+  "canonical": null,
+  "robots": null,
+  "og": {},
+  "verification": [],
+  "favicon": [],
+  "links": [],
+  "headings": [
+    {
+      "tag": "H1",
+      "text": "404"
+    }
+  ],
+  "imgs": [],
+  "bgs": [],
+  "forms": [],
+  "iframes": [],
+  "ld": [],
+  "scripts": [
+    "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+  ],
+  "fontsUsed": [
+    "ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif"
+  ],
+  "colors": {
+    "rgb(255, 255, 255)": 5
+  },
+  "text": "404\n\nPage not found!",
+  "height": 900
+}

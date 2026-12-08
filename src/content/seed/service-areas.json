@@ -1,0 +1,627 @@
+[
+ {
+  "id": "tupelo",
+  "slug": "tupelo",
+  "name": "Tupelo",
+  "state": "MS",
+  "seo": {
+   "title": "Pressure Washing in Tupelo, MS | Garrett-Webb Solutions",
+   "description": "Trusted pressure washing in Tupelo, MS. Homes, driveways, businesses—Garrett-Webb Solutions delivers spotless results. Free quote today.",
+   "noindex": false,
+   "keywords": "pressure washing Tupelo MS, power washing Tupelo, driveway cleaning Tupelo, roof cleaning Tupelo, exterior cleaning Tupelo"
+  },
+  "hero": {
+   "background": {
+    "src": "/site-assets/heroes/tupelo-ms.jpg",
+    "alt": "",
+    "width": 1400,
+    "height": 934,
+    "mediaId": "67ed8971f504ae8fe59c2af3"
+   },
+   "heading": "Pressure washing in tupelo, ms",
+   "minHeight": 306,
+   "contentTop": 124
+  },
+  "intro": {
+   "html": "<h1>Pressure Washing in Tupelo, MS</h1><p>Garrett-Webb Solutions delivers expert pressure washing in Tupelo, MS for homes, driveways, businesses, and more. Clean, restore, and protect your investment with our 5-star rated team. Proudly serving neighborhoods like Joyner, Belden, Eastwood, and beyond.</p>",
+   "image": {
+    "src": "/site-assets/clients/tupelo-public-school-district.png",
+    "alt": "Pressure washing in Tupelo MS - Garrett-Webb Solutions",
+    "width": 1600,
+    "height": 560,
+    "mediaId": "67e6f6bb13c4b614d40fde36"
+   },
+   "imageStyle": "plain"
+  },
+  "blocks": [
+   {
+    "id": "block-1",
+    "variant": "tint",
+    "html": "<h2>About Garrett-Webb Solutions</h2><p>Garrett-Webb Solutions isn’t just another exterior cleaning company—we’re your neighbors. Based in North Mississippi and proudly serving the greater Tupelo area, we’ve become known for fast service, spotless results, and 100% customer satisfaction. We’ve earned over 40+ 5-star Google reviews and counting by doing things the right way—no shortcuts, just reliable pressure washing that lasts.</p><p>Our customers range from first-time homeowners to established Tupelo businesses. No matter the size of the job, we bring the same level of care and attention to detail every time. If you're searching for \"power washing Tupelo\" or \"driveway cleaning near me,\" look no further.</p>"
+   },
+   {
+    "id": "block-2",
+    "variant": "plain",
+    "html": "<h2>Why Choose Garrett-Webb Solutions for Tupelo Pressure Washing?</h2><ul><li><strong>Locally Owned:</strong> We understand the needs of Tupelo homes and buildings, from red clay stains to humid mold build-up.</li><li><strong>Fully Insured &amp; Professional:</strong> Peace of mind with every job.</li><li><strong>Modern Equipment:</strong> We use soft washing systems and high-powered tools to clean every surface the right way.</li><li><strong>Quick Quotes &amp; Easy Scheduling:</strong> Call or text us anytime at <a href=\"tel:6625846019\">662.584.6019</a></li><li><strong>100% Satisfaction Guarantee:</strong> You don’t pay until you’re happy with the results.</li></ul>"
+   },
+   {
+    "id": "block-3",
+    "variant": "tint",
+    "html": "<h2>Residential Pressure Washing Services in Tupelo</h2><p>We help homeowners across Tupelo, from Belden to Eastwood, reclaim the beauty of their homes. Over time, grime, mildew, algae, and pollen accumulate on surfaces—especially in Mississippi’s humid climate. Our residential pressure washing helps restore your home’s curb appeal and protect your property from long-term damage.</p><h3>Our Home Exterior Cleaning Services Include:</h3><ul><li><strong>House washing</strong> – Safe soft washing for siding, brick, and more</li><li><strong>Driveway cleaning Tupelo</strong> – Remove oil stains, grime, and algae from your concrete</li><li><strong>Roof cleaning Tupelo</strong> – Eliminate black streaks and prevent shingle damage</li><li><strong>Deck &amp; patio washing</strong> – Clean and prep your wood or concrete for outdoor season</li><li><strong>Fence restoration</strong> – Remove mold and gray wood fade with gentle power washing</li></ul>"
+   },
+   {
+    "id": "block-4",
+    "variant": "plain",
+    "html": "<h2>Commercial Pressure Washing in Tupelo</h2><p>First impressions matter for your business. A clean storefront, walkway, or parking lot sends a message: you care about your property and your customers. We’ve worked with businesses near Tupelo High School, the Natchez Trace Parkway Visitor Center, and the Mall at Barnes Crossing—delivering professional, efficient service every time.</p><h3>Commercial Services Offered:</h3><ul><li>Storefront cleaning</li><li>Sidewalk and entryway washing</li><li>Dumpster pad and grease removal</li><li>Warehouse &amp; loading dock cleaning</li><li>Fleet and semi-truck washing</li></ul>"
+   },
+   {
+    "id": "block-5",
+    "variant": "tint",
+    "html": "<h2>Protect and Beautify Your Property Year-Round</h2><p>Mississippi’s changing seasons bring unique exterior cleaning challenges. From spring pollen to fall leaf stains, your property battles the elements year-round. Our Tupelo pressure washing services are designed to proactively protect your home or business from mold, algae, and buildup that can cause permanent damage.</p><p>By cleaning your surfaces regularly, you’ll extend the life of your siding, roofing, and concrete—and save thousands in repair costs down the road.</p>"
+   },
+   {
+    "id": "block-6",
+    "variant": "plain",
+    "html": "<h2>What Sets Us Apart from Other Tupelo Pressure Washing Companies?</h2><ul><li><strong>Responsive Service:</strong> We answer the phone. We show up. We follow through.</li><li><strong>Upfront Pricing:</strong> No upsells, hidden fees, or surprise charges—ever.</li><li><strong>High Customer Retention:</strong> Our happy clients return year after year, and refer friends and neighbors.</li><li><strong>Locally Connected:</strong> From TPSD schools to small businesses across Tupelo, we’re proud to serve our community.</li></ul>"
+   },
+   {
+    "id": "block-7",
+    "variant": "tint",
+    "html": "<h2>See the Garrett-Webb Difference in Action</h2><p>Want to see what a real transformation looks like? Browse our <a href=\"/gallery\">before &amp; after gallery</a> to view actual projects we've completed in Tupelo and surrounding areas. Whether it’s a mossy roof, algae-stained fence, or grease-covered loading dock, our results speak for themselves.</p>"
+   },
+   {
+    "id": "block-8",
+    "variant": "plain",
+    "html": "<h2>What Tupelo Clients Are Saying</h2><p>\"Amazing services with great pricing and they serve our community!!!\" – <em>Ronald Oswalt</em></p><p>\"Garrett pressure washing is your go to for pressure washing! No job too big or too small! They pay attention to detail, and have great customer service! They can do residential, commercial! If your looking for the best pressure washing company in town, look no further!\" – <em>Valerie Jones</em></p>"
+   },
+   {
+    "id": "block-9",
+    "variant": "tint",
+    "html": "<h2>Request a Free Pressure Washing Quote in Tupelo, MS</h2><p>Don’t wait for the grime to take over. Let Garrett-Webb Solutions restore your property’s beauty and value with our trusted pressure washing services in Tupelo, MS. Call or text us today at <strong><a href=\"tel:6625846019\">662.584.6019</a></strong> or click below to request a fast, free quote online.</p>",
+    "cta": {
+     "label": "📞 Request Your Free Quote Now",
+     "href": "/contact-us"
+    },
+    "noteHtml": "<p><em>We proudly serve Tupelo and nearby communities including Saltillo, Belden, Verona, and Pontotoc.</em></p>"
+   }
+  ],
+  "layout": "stack",
+  "tileImage": {
+   "src": "/site-assets/service-areas/tupelo.jpg",
+   "alt": "Pressure washing in Tupelo, Mississippi",
+   "width": 1400,
+   "height": 1051,
+   "mediaId": "67ed81c1b59b0258c0bcaf6c"
+  },
+  "published": true
+ },
+ {
+  "id": "oxford",
+  "slug": "oxford",
+  "name": "Oxford",
+  "state": "MS",
+  "seo": {
+   "title": "Pressure Washing in Oxford, MS | Garrett-Webb Solutions",
+   "description": "Garrett-Webb Solutions offers pressure washing in Oxford, MS. Trusted by Ole Miss sororities. House, roof, concrete cleaning & more.",
+   "noindex": false,
+   "keywords": "pressure washing Oxford MS, power washing Oxford, Ole Miss sorority house cleaning, roof cleaning Oxford, soft wash Oxford MS"
+  },
+  "hero": {
+   "background": {
+    "src": "/site-assets/heroes/oxford-ms.jpg",
+    "alt": "",
+    "width": 1400,
+    "height": 705,
+    "mediaId": "67ed91cb585902c4107c56ca"
+   },
+   "heading": "Pressure washing in Oxford, ms",
+   "minHeight": 379,
+   "contentTop": 160
+  },
+  "intro": {
+   "html": "<h1>Pressure Washing in Oxford, MS</h1><p>Garrett-Webb Solutions offers top-tier <strong>pressure washing in Oxford, MS</strong>, trusted by homeowners, business owners, and Ole Miss organizations alike. Whether you're restoring a rental near campus or maintaining a historic home downtown, our team delivers the results you can see—and service you can trust.</p>",
+   "image": {
+    "src": "/site-assets/third-party/oxford-delta-gamma-house.jpg",
+    "alt": "Delta Gamma Sorority House Ole Miss - Pressure Washing Oxford MS",
+    "width": 1400,
+    "height": 1050
+   },
+   "imageStyle": "rounded"
+  },
+  "blocks": [
+   {
+    "id": "block-1",
+    "variant": "tint",
+    "html": "<h2>Your Local Oxford Pressure Washing Experts</h2><p>We’re not a franchise. Garrett-Webb Solutions was built in North Mississippi, and we’re proud to provide <strong>Oxford pressure washing services</strong> with a personal touch. With 65+ 5-star reviews and experience cleaning everything from Oxford homes to Greek life houses at Ole Miss, we know what it takes to clean with care and consistency.</p><p>Our team is fully insured, trained in soft wash and power washing techniques, and equipped with modern tools to protect your surfaces while restoring their look.</p>"
+   },
+   {
+    "id": "block-2",
+    "variant": "outlined",
+    "html": "<h2>Our Oxford Pressure Washing Services</h2><ul><li><strong>House Washing:</strong> Gentle soft wash for siding, brick, and stucco</li><li><strong>Roof Cleaning:</strong> Algae and mold removal without shingle damage</li><li><strong>Driveway, Sidewalk &amp; Concrete Cleaning:</strong> Remove dirt, oil, and grime</li><li><strong>Deck &amp; Patio Washing:</strong> Safe for wood and composite materials</li><li><strong>Fence Restoration:</strong> Power washing to brighten faded wood or vinyl</li><li><strong>Storefront &amp; Sign Cleaning:</strong> Perfect for restaurants, boutiques, and offices</li><li><strong>Sorority &amp; Fraternity House Washing:</strong> Trusted by organizations like Delta Gamma</li></ul>"
+   },
+   {
+    "id": "block-3",
+    "variant": "tint",
+    "html": "<h2>Why Oxford Homes Need Regular Cleaning</h2><p>Oxford’s hot summers, heavy pollen seasons, and humidity create the perfect environment for mildew, algae, and grime. Left untreated, buildup can stain and damage your home’s exterior surfaces. Our pressure washing solutions restore beauty and prevent long-term wear—protecting your property and preserving its value.</p>"
+   },
+   {
+    "id": "block-4",
+    "variant": "outlined",
+    "html": "<h2>Serving Homes, Rentals &amp; Businesses in Oxford</h2><p>Whether you're a landlord with student housing near University Ave, a local business on Jackson Ave, or a restaurant preparing for football weekends, our team can help. We offer one-time and recurring cleanings for:</p><ul><li>Retail and dining storefronts</li><li>Sidewalks and outdoor seating areas</li><li>Dumpster pads and grease stains</li><li>Fleet vehicles, delivery trucks, and golf carts</li></ul><p>We know the campus and community—and we clean it like we live here, because we do.</p>"
+   },
+   {
+    "id": "block-5",
+    "variant": "tint",
+    "html": "<h2>Why Oxford Chooses Garrett-Webb</h2><ul><li><strong>Locally Owned &amp; Operated:</strong> Built and based in North Mississippi</li><li><strong>Trusted by Greek Life:</strong> Sorority and fraternity houses cleaned with care</li><li><strong>Responsive Scheduling:</strong> Quotes in 24 hours or less</li><li><strong>State-of-the-Art Equipment:</strong> Soft wash and high-pressure options</li><li><strong>No-Hassle Quotes &amp; Honest Pricing</strong></li></ul>"
+   },
+   {
+    "id": "block-6",
+    "variant": "outlined",
+    "html": "<h2>What Oxford Clients Are Saying</h2><blockquote><img alt=\"Delta Gamma Reviewer\" src=\"/site-assets/clients/delta-gamma.png\"/> ★★★★★ <p>\"Fast, professional, and kind. They cleaned our sorority house before parents weekend and it looked incredible.\"<br/> – <em>Delta Gamma, Ole Miss</em></p></blockquote>"
+   },
+   {
+    "id": "block-7",
+    "variant": "tint",
+    "html": "<h2>Request Your Free Oxford Pressure Washing Quote</h2><p>If your Oxford property needs a refresh, Garrett-Webb Solutions is your go-to team. Call or text us today at <strong><a href=\"tel:6625846019\">662.584.6019</a></strong> or click below to request a free quote. We’ll get back to you fast—with pricing that’s fair and results that speak for themselves.</p>",
+    "cta": {
+     "label": "📞 Get a Free Quote",
+     "href": "/contact-us"
+    },
+    "noteHtml": "<p><em>Serving Oxford, Taylor, University Avenue, College Hill, Grand Oaks, and surrounding areas.</em></p>"
+   }
+  ],
+  "layout": "grid",
+  "tileImage": {
+   "src": "/site-assets/service-areas/oxford.jpg",
+   "alt": "Pressure washing in Oxford, Mississippi",
+   "width": 1400,
+   "height": 787,
+   "mediaId": "67ed81c2d95624eb6cff2c75"
+  },
+  "published": true
+ },
+ {
+  "id": "saltillo",
+  "slug": "saltillo",
+  "name": "Saltillo",
+  "state": "MS",
+  "seo": {
+   "title": "Pressure Washing in Saltillo, MS | Garrett-Webb Solutions",
+   "description": "Get expert pressure washing in Saltillo, MS. Residential & commercial service. Trusted by local businesses. Free quote from Garrett-Webb.",
+   "noindex": false,
+   "keywords": "pressure washing Saltillo MS, house washing Saltillo, soft wash Saltillo, commercial pressure washing Saltillo, roof cleaning Saltillo"
+  },
+  "hero": {
+   "background": {
+    "src": "/site-assets/heroes/saltillo-ms.jpg",
+    "alt": "",
+    "width": 1400,
+    "height": 615,
+    "mediaId": "67ed9b0ff7ba9d3bdffcaa59"
+   },
+   "heading": "Pressure washing in Saltillo, ms",
+   "minHeight": 379,
+   "contentTop": 160
+  },
+  "intro": {
+   "html": "<h1>Pressure Washing in Saltillo, MS</h1><p>Looking for <strong>pressure washing in Saltillo, MS</strong>? Garrett-Webb Solutions is the trusted name in North Mississippi for residential and commercial exterior cleaning. From local neighborhoods to high-traffic businesses, we’ve helped Saltillo properties shine—cleaner, brighter, and longer-lasting.</p>",
+   "image": {
+    "src": "/site-assets/third-party/saltillo-ms.jpg",
+    "alt": "Saltillo MS Pressure Washing - Garrett-Webb Solutions",
+    "width": 1400,
+    "height": 1400
+   },
+   "imageStyle": "plain"
+  },
+  "blocks": [
+   {
+    "id": "block-1",
+    "variant": "tint",
+    "html": "<h2>Saltillo’s Local Power Washing Team</h2><p>We’re not a fly-by-night crew. Garrett-Webb Solutions is a North Mississippi-based company built on referrals, reviews, and repeat customers. We’ve pressure washed homes near Saltillo Primary School, cleaned sidewalks by Skybox Sports Bar, and restored storefronts across town. We know the grime Saltillo gets—and how to get rid of it for good.</p>"
+   },
+   {
+    "id": "block-2",
+    "variant": "outlined",
+    "html": "<h2>Pressure Washing Services in Saltillo, MS</h2><ul><li><strong>House Washing</strong> – Soft washing protects paint, siding, and brick</li><li><strong>Roof Cleaning</strong> – Removes algae, moss, and black streaks</li><li><strong>Driveways &amp; Sidewalks</strong> – Blast away years of grime and oil</li><li><strong>Patios, Fences, and Decks</strong> – Restore outdoor spaces with care</li><li><strong>Restaurant &amp; Storefront Cleaning</strong></li><li><strong>Fleet &amp; Trailer Washing</strong> – Saltillo service vehicles stay clean too</li></ul>"
+   },
+   {
+    "id": "block-3",
+    "variant": "tint",
+    "html": "<h2>Saltillo Weather = Mold, Mildew &amp; Buildup</h2><p>Mississippi humidity breeds grime fast. If your siding has green streaks or your driveway looks dingy, you’re not alone. Our routine power washing service fights back against weather-related stains—saving you money and boosting your curb appeal.</p>"
+   },
+   {
+    "id": "block-4",
+    "variant": "outlined",
+    "html": "<h2>Why Saltillo Chooses Garrett-Webb</h2><ul><li><strong>Locally Owned:</strong> Saltillo + Tupelo-based crew that cares</li><li><strong>Transparent Pricing:</strong> No gimmicks. No upsells.</li><li><strong>Reliable Scheduling:</strong> Fast quotes and on-time service</li><li><strong>Trusted By Businesses:</strong> Including schools and restaurants</li><li><strong>Safe &amp; Insured:</strong> You’re always covered with us</li></ul>"
+   },
+   {
+    "id": "block-5",
+    "variant": "tint",
+    "html": "<h2>Get a Free Pressure Washing Quote in Saltillo, MS</h2><p>Want your Saltillo home or business looking fresh again? Call or text Garrett-Webb Solutions at <strong><a href=\"tel:6625846019\">662.584.6019</a></strong> or click below to request a quote. From sidewalks to storefronts—we clean it all.</p>",
+    "cta": {
+     "label": "📞 Request Your Free Quote",
+     "href": "/contact-us"
+    },
+    "noteHtml": "<p><em>Serving Saltillo, Guntown, Verona, and Northeast Mississippi.</em></p>"
+   }
+  ],
+  "layout": "grid",
+  "tileImage": {
+   "src": "/site-assets/service-areas/saltillo.jpg",
+   "alt": "Pressure washing in Saltillo, Mississippi",
+   "width": 1400,
+   "height": 1048,
+   "mediaId": "67ed81c2585902304a7c3918"
+  },
+  "published": true
+ },
+ {
+  "id": "pontotoc",
+  "slug": "pontotoc",
+  "name": "Pontotoc",
+  "state": "MS",
+  "seo": {
+   "title": "Pressure Washing in Pontotoc, MS | Garrett-Webb Solutions",
+   "description": "Get expert pressure washing in Pontotoc, MS. Residential & commercial service. Trusted by local businesses. Free quote from Garrett-Webb.",
+   "noindex": false,
+   "keywords": "pressure washing Pontotoc MS, house washing Pontotoc, soft wash Pontotoc, commercial pressure washing Pontotoc, roof cleaning Pontotoc"
+  },
+  "hero": {
+   "background": {
+    "src": "/site-assets/heroes/pontotoc-ms.jpg",
+    "alt": "",
+    "width": 1400,
+    "height": 932,
+    "mediaId": "67eda5a5b59b02f6c4bcf23d"
+   },
+   "heading": "Pressure washing in Pontotoc, ms",
+   "minHeight": 376,
+   "contentTop": 160
+  },
+  "intro": {
+   "html": "<h1>Pressure Washing in Pontotoc, MS</h1><p>Garrett-Webb Solutions is proud to provide top-tier <strong>pressure washing in Pontotoc, MS</strong>. From revitalizing historic downtown buildings to restoring residential driveways and patios, we’re the trusted name in exterior cleaning throughout Pontotoc County.</p>",
+   "imageStyle": "rounded"
+  },
+  "blocks": [
+   {
+    "id": "block-1",
+    "variant": "tint",
+    "html": "<h2>Locally Owned. Pontotoc Proud.</h2><p>As a North Mississippi-based company, we understand what homes and businesses in Pontotoc face—from muddy red clay to year-round humidity. Garrett-Webb Solutions has become the go-to team for pressure washing near Trace State Park, downtown, and the surrounding neighborhoods.</p>"
+   },
+   {
+    "id": "block-2",
+    "variant": "outlined",
+    "html": "<h2>Pontotoc Pressure Washing Services</h2><ul><li><strong>Soft House Washing</strong> – Perfect for siding, brick, and stucco</li><li><strong>Roof Cleaning</strong> – Eliminate streaks and algae safely</li><li><strong>Driveway &amp; Walkway Pressure Washing</strong></li><li><strong>Deck, Patio &amp; Fence Cleaning</strong></li><li><strong>Storefront &amp; Commercial Power Washing</strong></li><li><strong>Fleet &amp; Equipment Cleaning</strong></li></ul>"
+   },
+   {
+    "id": "block-3",
+    "variant": "tint",
+    "html": "<h2>Protect Your Pontotoc Property</h2><p>In Pontotoc, moss, mold, and pollen accumulate fast. Whether it’s your siding, roof, or concrete, our professional washing removes buildup that causes stains, decay, and costly repairs. Keep your property beautiful and protected with scheduled cleanings by Garrett-Webb Solutions.</p>"
+   },
+   {
+    "id": "block-4",
+    "variant": "outlined",
+    "html": "<h2>Why Pontotoc Residents Choose Us</h2><ul><li><strong>Locally Based:</strong> We know the area—and care about it</li><li><strong>Fast &amp; Friendly:</strong> Quotes within 24 hours</li><li><strong>No Surprises:</strong> Upfront pricing and honest service</li><li><strong>Trusted By Businesses:</strong> We service stores, schools, and churches</li><li><strong>5-Star Results:</strong> 40+ Google reviews from happy clients</li></ul>"
+   },
+   {
+    "id": "block-5",
+    "variant": "tint",
+    "html": "<h2>Request Your Free Pressure Washing Quote in Pontotoc</h2><p>Call or text <strong><a href=\"tel:6625846019\">662.584.6019</a></strong> today or click the button below to request a quote. Garrett-Webb Solutions is ready to make your Pontotoc property look its best—whether it’s a home, business, or something in between.</p>",
+    "cta": {
+     "label": "📞 Get a Free Quote Now",
+     "href": "/contact-us"
+    },
+    "noteHtml": "<p><em>Serving Pontotoc, Ecru, Algoma, and the greater Pontotoc County area.</em></p>"
+   }
+  ],
+  "layout": "grid",
+  "tileImage": {
+   "src": "/site-assets/service-areas/pontotoc.jpg",
+   "alt": "Pressure washing in Pontotoc, Mississippi",
+   "width": 1400,
+   "height": 1050,
+   "mediaId": "67ed81c113c4b65e911ee4dc"
+  },
+  "published": true
+ },
+ {
+  "id": "amory",
+  "slug": "amory",
+  "name": "Amory",
+  "state": "MS",
+  "seo": {
+   "title": "Pressure Washing in Amory, MS | Garrett-Webb Solutions",
+   "description": "Get expert pressure washing in Amory, MS. Residential & commercial service. Trusted by local businesses. Free quote from Garrett-Webb.",
+   "noindex": false,
+   "keywords": "pressure washing Amory MS, house washing Amory, soft wash Amory, commercial pressure washing Amory, roof cleaning Amory"
+  },
+  "hero": {
+   "background": {
+    "src": "/site-assets/service-areas/amory.jpg",
+    "alt": "",
+    "width": 1400,
+    "height": 1400,
+    "mediaId": "67ed81c2585902c1047c3917"
+   },
+   "heading": "Pressure washing in Amory, ms",
+   "minHeight": 376,
+   "contentTop": 160
+  },
+  "intro": {
+   "html": "<h1>Pressure Washing in Amory, MS</h1><p>Looking for <strong>pressure washing in Amory, MS</strong> that gets real results? Garrett-Webb Solutions is your trusted, local cleaning expert with over <strong>65 five-star Google reviews</strong>. From cleaning red clay-stained driveways to soft-washing siding along Main Street and Monroe County neighborhoods, we restore surfaces with precision and pride.</p>",
+   "image": {
+    "src": "/site-assets/third-party/amory-ms-downtown.jpg",
+    "alt": "Downtown Amory MS pressure washing by Garrett-Webb",
+    "width": 1400,
+    "height": 787
+   },
+   "imageStyle": "rounded"
+  },
+  "blocks": [
+   {
+    "id": "block-1",
+    "variant": "tint",
+    "html": "<h2>The Trusted Name in Amory Exterior Cleaning</h2><p>We’re not a franchise. Garrett-Webb Solutions is 100% Mississippi-owned, built on quality, customer service, and long-term relationships. We understand Amory’s climate, architecture, and community values. That’s why residents and business owners across town—from Frisco Park to Highway 278—choose us for reliable, top-quality pressure washing every time.</p><p>Whether we’re cleaning a storefront in downtown Amory or pressure washing your backyard patio before a family gathering, our mission is simple: <strong>clean better, serve better, and be the company you call again next year</strong>.</p>"
+   },
+   {
+    "id": "block-2",
+    "variant": "outlined",
+    "html": "<h2>Full-Service Pressure Washing in Amory, MS</h2><p>Our services are built for the needs of Amory homeowners, HOAs, and business owners alike. Whether you're protecting your home’s curb appeal or prepping your building for inspection, we’ve got the tools and the training to do it right.</p><ul><li><strong>Soft Wash House Cleaning</strong> – Siding, brick, and stucco-safe methods</li><li><strong>Roof Cleaning</strong> – Removes black streaks, algae, and moss</li><li><strong>Concrete Cleaning</strong> – Driveways, sidewalks, walkways, patios</li><li><strong>Fence &amp; Deck Restoration</strong></li><li><strong>Commercial Pressure Washing</strong> – Storefronts, lots, signs, dumpster pads</li><li><strong>Fleet &amp; Equipment Cleaning</strong> – Reliable, on-site service</li></ul>"
+   },
+   {
+    "id": "block-3",
+    "variant": "tint",
+    "html": "<h2>Why Amory Needs Pressure Washing Year-Round</h2><p>Amory’s humidity and seasonal changes mean dirt, algae, and mildew can accumulate fast—especially on shaded rooftops, siding, and sidewalks. Our pressure washing services don’t just make your property look clean, they help <strong>prevent rot, decay, and costly repairs</strong>.</p><p>Don’t let grime steal your curb appeal. Prevent buildup before it becomes damage with scheduled washing from Garrett-Webb.</p>"
+   },
+   {
+    "id": "block-4",
+    "variant": "outlined",
+    "html": "<h2>Why Choose Garrett-Webb Solutions?</h2><ul><li><strong>65+ Verified 5-Star Reviews</strong> – Backed by real results</li><li><strong>Amory-Approved</strong> – Trusted by homes, stores &amp; local businesses</li><li><strong>Fast Scheduling</strong> – Quotes within 24 hours, service when you need it</li><li><strong>Locally Operated</strong> – We live here. We care here.</li><li><strong>Modern Equipment</strong> – Soft-wash and high-pressure systems for any surface</li><li><strong>No Surprises</strong> – Clear, transparent pricing every time</li></ul>"
+   },
+   {
+    "id": "block-5",
+    "variant": "tint",
+    "html": "<h2>Get a Free Quote for Pressure Washing in Amory, MS</h2><p>Don’t settle for second-rate cleaning or unreliable crews. Garrett-Webb Solutions is ready to make your home, business, or equipment shine—on your schedule and at your budget. Contact us now for a no-obligation pressure washing quote in Amory.</p>",
+    "cta": {
+     "label": "📞 Request a Free Quote Today",
+     "href": "/contact-us"
+    },
+    "noteHtml": "<p><em>Serving all of Amory, Smithville, Hatley, and Monroe County.</em></p>"
+   }
+  ],
+  "layout": "grid",
+  "tileImage": {
+   "src": "/site-assets/service-areas/amory.jpg",
+   "alt": "Pressure washing in Amory, Mississippi",
+   "width": 1400,
+   "height": 1400,
+   "mediaId": "67ed81c2585902c1047c3917"
+  },
+  "published": true
+ },
+ {
+  "id": "fulton",
+  "slug": "fulton",
+  "name": "Fulton",
+  "state": "MS",
+  "seo": {
+   "title": "Pressure Washing in Amory, MS | Garrett-Webb Solutions",
+   "description": "Get expert pressure washing in Amory, MS. Residential & commercial service. Trusted by local businesses. Free quote from Garrett-Webb.",
+   "noindex": false,
+   "keywords": "pressure washing Amory MS, house washing Amory, soft wash Amory, commercial pressure washing Amory, roof cleaning Amory"
+  },
+  "hero": {
+   "background": {
+    "src": "/site-assets/service-areas/fulton.jpg",
+    "alt": "",
+    "width": 1400,
+    "height": 932,
+    "mediaId": "67ed81c2e17b41bad397334a"
+   },
+   "heading": "Pressure washing in Fulton, ms",
+   "minHeight": 376,
+   "contentTop": 160
+  },
+  "intro": {
+   "html": "<h1>Pressure Washing in Fulton, MS</h1><p>Garrett-Webb Solutions provides reliable, high-quality <strong>pressure washing in Fulton, MS</strong> for homes and businesses alike. From dirty siding and moldy driveways to commercial storefronts that need a fresh face—we deliver clean that lasts. And with one of our co-founders, Holt Garrett, living right here in Fulton, you can count on fast service and local accountability.</p>",
+   "image": {
+    "src": "/site-assets/third-party/fulton-ms.jpg",
+    "alt": "Fulton MS Pressure Washing - Garrett-Webb Solutions",
+    "width": 975,
+    "height": 1400
+   },
+   "imageStyle": "rounded"
+  },
+  "blocks": [
+   {
+    "id": "block-1",
+    "variant": "tint",
+    "html": "<h2>Locally Connected. Professionally Delivered.</h2><p>We’re not a national chain or a pop-up crew. Garrett-Webb Solutions was built in North Mississippi and is run by people who care about doing things the right way. Holt Garrett, one of our co-founders, lives in Fulton with his family and takes pride in helping the community stay clean, sharp, and well-maintained.</p><p>That means no missed appointments, no upsells, and no cutting corners. Just solid, dependable pressure washing that gets results.</p>"
+   },
+   {
+    "id": "block-2",
+    "variant": "outlined",
+    "html": "<h2>Fulton Pressure Washing Services</h2><ul><li><strong>Soft Wash House Cleaning</strong> – Safe for vinyl, brick, and painted surfaces</li><li><strong>Roof Cleaning</strong> – Remove organic growth without damaging shingles</li><li><strong>Driveway &amp; Sidewalk Cleaning</strong> – Remove years of grime, oil, and algae</li><li><strong>Deck, Patio &amp; Fence Restoration</strong></li><li><strong>Commercial Pressure Washing</strong> – Signage, storefronts, walkways &amp; more</li><li><strong>Fleet &amp; Equipment Washing</strong> – On-location, scheduled cleanings available</li></ul>"
+   },
+   {
+    "id": "block-3",
+    "variant": "tint",
+    "html": "<h2>Why Fulton Properties Need Pressure Washing</h2><p>In Fulton, it doesn’t take long for dirt, pollen, and mold to collect on homes and concrete. Our humid Mississippi weather makes it easy for buildup to take hold—and hard to remove without the right equipment. That’s why we offer soft washing and surface-safe pressure options designed to clean without damage.</p><p>Keep your property looking its best year-round with the local crew that knows how to do it right.</p>"
+   },
+   {
+    "id": "block-4",
+    "variant": "outlined",
+    "html": "<h2>Why Fulton Homeowners Choose Garrett-Webb</h2><ul><li><strong>65+ Five-Star Reviews</strong> on Google</li><li><strong>Locally Based</strong> – We’re in the neighborhood, not passing through</li><li><strong>Clear Pricing &amp; Fast Quotes</strong></li><li><strong>Friendly, Respectful Crew</strong> – No mess, no stress</li><li><strong>Modern Equipment</strong> – For all surface types</li><li><strong>Trusted by Businesses &amp; Homeowners</strong> across North MS</li></ul>"
+   },
+   {
+    "id": "block-5",
+    "variant": "tint",
+    "html": "<h2>Request Your Free Pressure Washing Quote in Fulton</h2><p>If you're in Fulton or nearby and need a property refresh, Garrett-Webb Solutions is ready to help. We’ll give you a free, no-obligation quote—and let the results speak for themselves.</p><p>Call or text us directly at <strong><a href=\"tel:6625846019\">662.584.6019</a></strong> or click below to get started.</p>",
+    "cta": {
+     "label": "📞 Get a Free Quote Now",
+     "href": "/contact-us"
+    },
+    "noteHtml": "<p><em>Serving Fulton, Itawamba County, and surrounding areas.</em></p>"
+   }
+  ],
+  "layout": "grid",
+  "tileImage": {
+   "src": "/site-assets/service-areas/fulton.jpg",
+   "alt": "Pressure washing in Fulton, Mississippi",
+   "width": 1400,
+   "height": 932,
+   "mediaId": "67ed81c2e17b41bad397334a"
+  },
+  "published": true
+ },
+ {
+  "id": "baldwyn",
+  "slug": "baldwyn",
+  "name": "Baldwyn",
+  "state": "MS",
+  "seo": {
+   "title": "Pressure Washing in Baldwyn, MS | Garrett-Webb Solutions",
+   "description": "Get expert pressure washing in Baldwyn, MS. Residential & commercial service. Trusted by local businesses. Free quote from Garrett-Webb.",
+   "noindex": false,
+   "keywords": "pressure washing Baldwyn MS, house washing Baldwyn, soft wash Baldwyn, commercial pressure washing Baldwyn, roof cleaning Baldwyn"
+  },
+  "hero": {
+   "background": {
+    "src": "/site-assets/heroes/baldwyn-ms.jpg",
+    "alt": "",
+    "width": 1400,
+    "height": 781,
+    "mediaId": "67edad6837929483f9f3cd15"
+   },
+   "heading": "Pressure washing in Baldwyn, ms",
+   "minHeight": 373,
+   "contentTop": 160
+  },
+  "intro": {
+   "html": "<h1>Pressure Washing in Baldwyn, MS</h1><p>Garrett-Webb Solutions offers premium, professional <strong>pressure washing in Baldwyn, MS</strong>, tailored for both homeowners and business owners. Whether it’s tough red clay stains on your driveway or algae on your roof, we deliver results that restore your property’s look and protect its value. Fast, friendly, and always done right.</p>",
+   "image": {
+    "src": "/site-assets/third-party/baldwyn-ms.jpg",
+    "alt": "Baldwyn MS Pressure Washing - Garrett-Webb Solutions",
+    "width": 1050,
+    "height": 1400
+   },
+   "imageStyle": "rounded"
+  },
+  "blocks": [
+   {
+    "id": "block-1",
+    "variant": "tint",
+    "html": "<h2>Local Cleaning Pros Who Know Baldwyn</h2><p>We’re not just another pressure washing crew—we’re your neighbors. Garrett-Webb Solutions is a Mississippi-based business committed to serving Baldwyn with integrity, attention to detail, and reliable results. Whether we’re cleaning a home near downtown or a commercial sign off Highway 145, we treat every job with care.</p>"
+   },
+   {
+    "id": "block-2",
+    "variant": "outlined",
+    "html": "<h2>Baldwyn Pressure Washing Services</h2><ul><li><strong>House Washing</strong> – Soft wash service for brick, siding &amp; stucco</li><li><strong>Roof Cleaning</strong> – Eliminate black streaks &amp; organic growth</li><li><strong>Driveway &amp; Sidewalk Cleaning</strong> – Brighten concrete, remove oil stains</li><li><strong>Deck &amp; Fence Restoration</strong> – Wood-safe techniques</li><li><strong>Storefront &amp; Commercial Washing</strong> – First impressions matter</li><li><strong>Fleet &amp; Equipment Cleaning</strong> – Maintain clean, professional gear</li></ul>"
+   },
+   {
+    "id": "block-3",
+    "variant": "tint",
+    "html": "<h2>Why Pressure Washing in Baldwyn, MS Is a Must</h2><p>With Mississippi humidity, your home or business is constantly exposed to algae, mildew, pollen, and grime. These not only look bad—they can actually degrade your exterior surfaces over time. Our pressure washing services protect your investment, enhance curb appeal, and keep your property looking fresh all year long.</p>"
+   },
+   {
+    "id": "block-4",
+    "variant": "outlined",
+    "html": "<h2>Why Baldwyn Trusts Garrett-Webb Solutions</h2><ul><li><strong>65+ 5-Star Google Reviews</strong> from happy customers</li><li><strong>Locally Owned</strong> – We live and work in the communities we serve</li><li><strong>Top-Tier Equipment</strong> – Safe for all surfaces</li><li><strong>Responsive Service</strong> – Easy scheduling &amp; fast turnaround</li><li><strong>Clear, Honest Pricing</strong> – No surprises, just great results</li></ul>"
+   },
+   {
+    "id": "block-5",
+    "variant": "tint",
+    "html": "<h2>Request Your Free Pressure Washing Quote in Baldwyn</h2><p>Whether it’s your home, shop, sidewalk, or sign, Garrett-Webb Solutions is ready to deliver a deep clean you can count on. Call or text <strong><a href=\"tel:6625846019\">662.584.6019</a></strong> or click below to get a free quote in minutes. Let’s make your property shine.</p>",
+    "cta": {
+     "label": "📞 Get Your Free Quote",
+     "href": "/contact-us"
+    },
+    "noteHtml": "<p><em>We proudly serve Baldwyn, Booneville, Guntown, and surrounding North Mississippi communities.</em></p>"
+   }
+  ],
+  "layout": "grid",
+  "tileImage": {
+   "src": "/site-assets/service-areas/baldwyn.jpg",
+   "alt": "Pressure washing in Baldwyn, Mississippi",
+   "width": 1400,
+   "height": 826,
+   "mediaId": "67ed81c2f87cf8f7e9daae22"
+  },
+  "published": true
+ },
+ {
+  "id": "new-albany",
+  "slug": "new-albany",
+  "name": "New Albany",
+  "state": "MS",
+  "seo": {
+   "title": "Pressure Washing in New Albany, MS | Garrett-Webb Solutions",
+   "description": "Get expert pressure washing in New Albany, MS. Residential & commercial service. Trusted by local businesses. Free quote from Garrett-Webb.",
+   "noindex": false,
+   "keywords": "pressure washing New Albany MS, house washing New Albany, soft wash New Albany, commercial pressure washing New Albany, roof cleaning New Albany"
+  },
+  "hero": {
+   "background": {
+    "src": "/site-assets/service-areas/new-albany.jpg",
+    "alt": "",
+    "width": 1400,
+    "height": 1152,
+    "mediaId": "67ed81c2e17b41c895973349"
+   },
+   "heading": "Pressure washing in New Albany, ms",
+   "minHeight": 373,
+   "contentTop": 160
+  },
+  "intro": {
+   "html": "<h1>Pressure Washing in New Albany, MS</h1><p><strong>Garrett-Webb Solutions</strong> delivers reliable, high-quality <strong>pressure washing in New Albany, MS</strong> for homes, businesses, and property managers. Whether you're near downtown, Park Along the River, or out in the surrounding neighborhoods—we help your property look its best year-round with modern equipment, professional service, and fast scheduling.</p>",
+   "image": {
+    "src": "/site-assets/third-party/new-albany-ms-downtown.jpg",
+    "alt": "Downtown New Albany MS Pressure Washing - Garrett-Webb Solutions",
+    "width": 1400,
+    "height": 874
+   },
+   "imageStyle": "rounded"
+  },
+  "blocks": [
+   {
+    "id": "block-1",
+    "variant": "tint",
+    "html": "<h2>Locally Focused, Regionally Respected</h2><p>Garrett-Webb Solutions is a North Mississippi company built on reputation. With over 65 five-star Google reviews and a client list that includes homeowners, storefronts, city buildings, and more—we bring the same level of professionalism to every job, big or small.</p><p>We’re proud to serve New Albany and Union County with a simple promise: we show up, we clean thoroughly, and we never cut corners.</p>"
+   },
+   {
+    "id": "block-2",
+    "variant": "outlined",
+    "html": "<h2>Our Pressure Washing Services in New Albany, MS</h2><ul><li><strong>Soft House Washing</strong> – Perfect for brick, siding, and painted surfaces</li><li><strong>Roof Cleaning</strong> – Gently remove black streaks and algae buildup</li><li><strong>Concrete Cleaning</strong> – Restore your driveway, patio, or sidewalk</li><li><strong>Deck &amp; Fence Washing</strong> – Safe for wood, stain-prep available</li><li><strong>Commercial Pressure Washing</strong> – Storefronts, signs, concrete &amp; more</li><li><strong>Fleet &amp; Equipment Cleaning</strong> – Regular or on-demand scheduling</li></ul>"
+   },
+   {
+    "id": "block-3",
+    "variant": "tint",
+    "html": "<h2>Why Pressure Washing Matters in New Albany</h2><p>New Albany’s humid weather and seasonal pollen make it easy for surfaces to collect algae, mildew, and dirt—especially on shaded sides of your home or business. Our modern soft wash system removes this safely without damaging paint, siding, or landscaping.</p><p>Prevent permanent staining and extend the life of your exterior surfaces with professional care from a trusted local crew.</p>"
+   },
+   {
+    "id": "block-4",
+    "variant": "outlined",
+    "html": "<h2>Why New Albany Calls Garrett-Webb Solutions</h2><ul><li><strong>Over 65 Five-Star Google Reviews</strong></li><li><strong>Clear Quotes, No Pressure</strong> – Upfront pricing, no hidden fees</li><li><strong>Locally Owned &amp; Operated</strong> in North Mississippi</li><li><strong>We Show Up On Time</strong> – Professionalism is our baseline</li><li><strong>Safe for Every Surface</strong> – Soft wash + pressure when it’s right</li><li><strong>Trusted by Homeowners &amp; Businesses Alike</strong></li></ul>"
+   },
+   {
+    "id": "block-5",
+    "variant": "tint",
+    "html": "<h2>Get a Free Pressure Washing Quote in New Albany</h2><p>We make it easy to schedule, easy to trust, and even easier to recommend. Whether you need your driveway refreshed or your building brought back to life, Garrett-Webb Solutions is ready.</p><p>Call or text <strong><a href=\"tel:6625846019\">662.584.6019</a></strong> or request a quote online today.</p>",
+    "cta": {
+     "label": "📞 Get Your Free Quote",
+     "href": "/contact-us"
+    },
+    "noteHtml": "<p><em>Serving New Albany, Ingomar, Myrtle, and Union County.</em></p>"
+   }
+  ],
+  "layout": "grid",
+  "tileImage": {
+   "src": "/site-assets/service-areas/new-albany.jpg",
+   "alt": "Pressure washing in New Albany, Mississippi",
+   "width": 1400,
+   "height": 1152,
+   "mediaId": "67ed81c2e17b41c895973349"
+  },
+  "published": true
+ }
+]

@@ -1,0 +1,587 @@
+{
+ "/site-assets/about/holt-garrett.jpg": {
+  "width": 1050,
+  "height": 1400,
+  "mediaId": "6941be996edec594c760d0fd"
+ },
+ "/site-assets/about/will-webb.jpg": {
+  "width": 1050,
+  "height": 1400,
+  "mediaId": "6941be896edec5302960cd87"
+ },
+ "/site-assets/blog/commercial-concrete-cleaning-liability.jpg": {
+  "width": 1199,
+  "height": 1400,
+  "mediaId": "67e5d6b1aebc1aff06b9228e"
+ },
+ "/site-assets/blog/commercial-pressure-washing-schedule.jpg": {
+  "width": 1400,
+  "height": 1096,
+  "mediaId": "67e1d15192717f7abcd41d8f"
+ },
+ "/site-assets/blog/dirty-exteriors-and-google-reviews.jpg": {
+  "width": 1050,
+  "height": 1400,
+  "mediaId": "6941bee0dd1522de59c98b9a"
+ },
+ "/site-assets/blog/tupelo-commercial-pressure-washing.jpg": {
+  "width": 1400,
+  "height": 932,
+  "mediaId": "67eeae75379294da85f6e83d"
+ },
+ "/site-assets/brand/favicon.png": {
+  "width": 512,
+  "height": 512
+ },
+ "/site-assets/brand/logo.png": {
+  "width": 600,
+  "height": 540
+ },
+ "/site-assets/clients/delta-gamma.png": {
+  "width": 512,
+  "height": 307,
+  "mediaId": "67eda3fdf7ba9dde56fcbda5"
+ },
+ "/site-assets/clients/tupelo-public-school-district.png": {
+  "width": 1600,
+  "height": 560,
+  "mediaId": "67e6f6bb13c4b614d40fde36"
+ },
+ "/site-assets/gallery/project-00960a.jpg": {
+  "width": 1050,
+  "height": 1400,
+  "mediaId": "696fb2f3eb392b53b900960a"
+ },
+ "/site-assets/gallery/project-00993a.jpg": {
+  "width": 1400,
+  "height": 1324,
+  "mediaId": "696fb30aeb392b0f6700993a"
+ },
+ "/site-assets/gallery/project-0b8d86.jpg": {
+  "width": 1400,
+  "height": 1345,
+  "mediaId": "67e1d151afbf86bd5f0b8d86"
+ },
+ "/site-assets/gallery/project-0b8d87.jpg": {
+  "width": 1400,
+  "height": 1324,
+  "mediaId": "67e1d151afbf867e5b0b8d87"
+ },
+ "/site-assets/gallery/project-17c2ff.jpg": {
+  "width": 1101,
+  "height": 1400,
+  "mediaId": "696114eccc792f4cfe17c2ff"
+ },
+ "/site-assets/gallery/project-17c312.jpg": {
+  "width": 787,
+  "height": 1400,
+  "mediaId": "696114edcc792f58b217c312"
+ },
+ "/site-assets/gallery/project-17fd87.jpg": {
+  "width": 1400,
+  "height": 1093,
+  "mediaId": "6941bd860041dc7daf17fd87"
+ },
+ "/site-assets/gallery/project-180294.jpg": {
+  "width": 1050,
+  "height": 1400,
+  "mediaId": "6941bda60041dc3741180294"
+ },
+ "/site-assets/gallery/project-2e001e.jpg": {
+  "width": 1400,
+  "height": 1286,
+  "mediaId": "6a7f517e255b571c8e2e001e"
+ },
+ "/site-assets/gallery/project-338fe9.jpg": {
+  "width": 1400,
+  "height": 1344,
+  "mediaId": "6941bce975b607f01e338fe9"
+ },
+ "/site-assets/gallery/project-372953.jpg": {
+  "width": 1400,
+  "height": 1303,
+  "mediaId": "67e02ff41870f42564372953"
+ },
+ "/site-assets/gallery/project-3a026a.jpg": {
+  "width": 1400,
+  "height": 792,
+  "mediaId": "67e1d1511870f47bf03a026a"
+ },
+ "/site-assets/gallery/project-3cd1cb.jpg": {
+  "width": 1099,
+  "height": 1400,
+  "mediaId": "696114ecf8a93be6393cd1cb"
+ },
+ "/site-assets/gallery/project-3cd1cc.jpg": {
+  "width": 1050,
+  "height": 1400,
+  "mediaId": "696114ecf8a93bd7f63cd1cc"
+ },
+ "/site-assets/gallery/project-3cf744.jpg": {
+  "width": 1051,
+  "height": 1400,
+  "mediaId": "67e324bc1870f4e5213cf744"
+ },
+ "/site-assets/gallery/project-52d74c.jpg": {
+  "width": 1400,
+  "height": 1352,
+  "mediaId": "6941be64db710a13e452d74c"
+ },
+ "/site-assets/gallery/project-5c92e7.jpg": {
+  "width": 1400,
+  "height": 800,
+  "mediaId": "67e1d151fa737745f85c92e7"
+ },
+ "/site-assets/gallery/project-5c92e8.jpg": {
+  "width": 1038,
+  "height": 1400,
+  "mediaId": "67e1d151fa7377202c5c92e8"
+ },
+ "/site-assets/gallery/project-5c92e9.jpg": {
+  "width": 1400,
+  "height": 675,
+  "mediaId": "67e1d151fa737779a35c92e9"
+ },
+ "/site-assets/gallery/project-5e6e5b.jpg": {
+  "width": 1199,
+  "height": 1400,
+  "mediaId": "67e1d1519643c1360a5e6e5b"
+ },
+ "/site-assets/gallery/project-60bade.jpg": {
+  "width": 1400,
+  "height": 995,
+  "mediaId": "6941be3a6edec54d5060bade"
+ },
+ "/site-assets/gallery/project-704fc2.jpg": {
+  "width": 1136,
+  "height": 1400,
+  "mediaId": "696114ec15e9b5b4a1704fc2"
+ },
+ "/site-assets/gallery/project-7da359.jpg": {
+  "width": 1050,
+  "height": 1400,
+  "mediaId": "696fb2ea193b5645227da359"
+ },
+ "/site-assets/gallery/project-7ec311.jpg": {
+  "width": 1400,
+  "height": 1173,
+  "mediaId": "67e5d6b12790d668b87ec311"
+ },
+ "/site-assets/gallery/project-865256.jpg": {
+  "width": 1400,
+  "height": 1293,
+  "mediaId": "6a7f5174cf50f900f2865256"
+ },
+ "/site-assets/gallery/project-86740c.jpg": {
+  "width": 1400,
+  "height": 1279,
+  "mediaId": "6a7f517dcf50f900f286740c"
+ },
+ "/site-assets/gallery/project-8d3478.jpg": {
+  "width": 1051,
+  "height": 1400,
+  "mediaId": "67e324bce143f1dc9d8d3478"
+ },
+ "/site-assets/gallery/project-953efe.jpg": {
+  "width": 1400,
+  "height": 1254,
+  "mediaId": "6a7f5174fe4291bd10953efe"
+ },
+ "/site-assets/gallery/project-954008.jpg": {
+  "width": 1400,
+  "height": 1275,
+  "mediaId": "6a7f517efe4291bd10954008"
+ },
+ "/site-assets/gallery/project-9540a4.jpg": {
+  "width": 1400,
+  "height": 1233,
+  "mediaId": "6a7f5184fe4291bd109540a4"
+ },
+ "/site-assets/gallery/project-95410a.jpg": {
+  "width": 1400,
+  "height": 1297,
+  "mediaId": "6a7f5188fe4291bd1095410a"
+ },
+ "/site-assets/gallery/project-9e7503.jpg": {
+  "width": 1400,
+  "height": 1345,
+  "mediaId": "67e5d6b16c46cc2dd79e7503"
+ },
+ "/site-assets/gallery/project-a58dcc.jpg": {
+  "width": 799,
+  "height": 1400,
+  "mediaId": "696114eccef1013fc4a58dcc"
+ },
+ "/site-assets/gallery/project-a839a8.jpg": {
+  "width": 1400,
+  "height": 1274,
+  "mediaId": "6a7f5174a6a03cda06a839a8"
+ },
+ "/site-assets/gallery/project-a85027.jpg": {
+  "width": 1400,
+  "height": 972,
+  "mediaId": "67e1d151f31f8f8162a85027"
+ },
+ "/site-assets/gallery/project-abab2a.jpg": {
+  "width": 1400,
+  "height": 1338,
+  "mediaId": "6a7f51748921ecbd9cabab2a"
+ },
+ "/site-assets/gallery/project-ada292.jpg": {
+  "width": 1400,
+  "height": 1256,
+  "mediaId": "6a7f51742b48e84b4fada292"
+ },
+ "/site-assets/gallery/project-b65413.jpg": {
+  "width": 1400,
+  "height": 1344,
+  "mediaId": "6a7f517484abba640bb65413"
+ },
+ "/site-assets/gallery/project-c047de.jpg": {
+  "width": 1050,
+  "height": 1400,
+  "mediaId": "696fb2dffc6c32bcd2c047de"
+ },
+ "/site-assets/gallery/project-c05fea.jpg": {
+  "width": 943,
+  "height": 1400,
+  "mediaId": "67e5d6b182c9d8f55bc05fea"
+ },
+ "/site-assets/gallery/project-c05feb.jpg": {
+  "width": 1400,
+  "height": 1396,
+  "mediaId": "67e5d6b182c9d86897c05feb"
+ },
+ "/site-assets/gallery/project-c641cc.jpg": {
+  "width": 1400,
+  "height": 1056,
+  "mediaId": "696114ed2b4f0facf0c641cc"
+ },
+ "/site-assets/gallery/project-c94426.jpg": {
+  "width": 1400,
+  "height": 1260,
+  "mediaId": "6941bd5fdd1522f774c94426"
+ },
+ "/site-assets/gallery/project-ce8f61.jpg": {
+  "width": 1400,
+  "height": 1320,
+  "mediaId": "696fb31241fb814194ce8f61"
+ },
+ "/site-assets/gallery/project-d1a762.jpg": {
+  "width": 1400,
+  "height": 1101,
+  "mediaId": "67e1d1517c8554419fd1a762"
+ },
+ "/site-assets/gallery/project-d1a763.jpg": {
+  "width": 1400,
+  "height": 1317,
+  "mediaId": "67e1d1517c85540e38d1a763"
+ },
+ "/site-assets/gallery/project-d1a764.jpg": {
+  "width": 1400,
+  "height": 1352,
+  "mediaId": "67e1d1517c855445f2d1a764"
+ },
+ "/site-assets/gallery/project-d1a765.jpg": {
+  "width": 1400,
+  "height": 1001,
+  "mediaId": "67e1d1517c85546569d1a765"
+ },
+ "/site-assets/gallery/project-d1a766.jpg": {
+  "width": 1400,
+  "height": 1144,
+  "mediaId": "67e1d1517c85544de9d1a766"
+ },
+ "/site-assets/gallery/project-d41d8e.jpg": {
+  "width": 1400,
+  "height": 1252,
+  "mediaId": "67e1d15192717f8229d41d8e"
+ },
+ "/site-assets/gallery/project-d477e4.jpg": {
+  "width": 1400,
+  "height": 778,
+  "mediaId": "67e1d1517c10206966d477e4"
+ },
+ "/site-assets/gallery/project-d477e5.jpg": {
+  "width": 1400,
+  "height": 1303,
+  "mediaId": "67e1d1517c10200e66d477e5"
+ },
+ "/site-assets/gallery/project-d7b857.jpg": {
+  "width": 1400,
+  "height": 1196,
+  "mediaId": "67e1d1510fc794322ad7b857"
+ },
+ "/site-assets/gallery/project-d7b858.jpg": {
+  "width": 1400,
+  "height": 1324,
+  "mediaId": "67e1d1510fc7945f30d7b858"
+ },
+ "/site-assets/gallery/project-d8306a.jpg": {
+  "width": 1292,
+  "height": 1400,
+  "mediaId": "696fb3010e12ab5e86d8306a"
+ },
+ "/site-assets/gallery/project-de27e6.jpg": {
+  "width": 1400,
+  "height": 1366,
+  "mediaId": "6941bd391a32646023de27e6"
+ },
+ "/site-assets/gallery/project-e968bf.jpg": {
+  "width": 1400,
+  "height": 828,
+  "mediaId": "696114ec34aa1e5958e968bf"
+ },
+ "/site-assets/heroes/about-us.jpg": {
+  "width": 1400,
+  "height": 533,
+  "mediaId": "67e6ff8d9464045a3df4a4cc"
+ },
+ "/site-assets/heroes/baldwyn-ms.jpg": {
+  "width": 1400,
+  "height": 781,
+  "mediaId": "67edad6837929483f9f3cd15"
+ },
+ "/site-assets/heroes/commercial-ace-hardware-storefront.jpg": {
+  "width": 1050,
+  "height": 1400,
+  "mediaId": "67e03152fa73774cda59a739"
+ },
+ "/site-assets/heroes/home-team-photo.jpg": {
+  "width": 1400,
+  "height": 648,
+  "mediaId": "6933090e0439b8e771e431a5"
+ },
+ "/site-assets/heroes/oxford-ms.jpg": {
+  "width": 1400,
+  "height": 705,
+  "mediaId": "67ed91cb585902c4107c56ca"
+ },
+ "/site-assets/heroes/pontotoc-ms.jpg": {
+  "width": 1400,
+  "height": 932,
+  "mediaId": "67eda5a5b59b02f6c4bcf23d"
+ },
+ "/site-assets/heroes/residential-house-washing.jpg": {
+  "width": 1050,
+  "height": 1400,
+  "mediaId": "67e324cbe39003056dea05df"
+ },
+ "/site-assets/heroes/roof-washing-lift.jpg": {
+  "width": 1400,
+  "height": 1050,
+  "mediaId": "67e324bcbc742276e41ade0d"
+ },
+ "/site-assets/heroes/saltillo-ms.jpg": {
+  "width": 1400,
+  "height": 615,
+  "mediaId": "67ed9b0ff7ba9d3bdffcaa59"
+ },
+ "/site-assets/heroes/service-area-truck-trailer.jpg": {
+  "width": 1050,
+  "height": 1400,
+  "mediaId": "67dcb46be4e645647a862638"
+ },
+ "/site-assets/heroes/tupelo-ms.jpg": {
+  "width": 1400,
+  "height": 934,
+  "mediaId": "67ed8971f504ae8fe59c2af3"
+ },
+ "/site-assets/icons/commercial-dumpsters-grease.png": {
+  "width": 100,
+  "height": 100,
+  "mediaId": "67e6f1e21870f4226143e476"
+ },
+ "/site-assets/icons/commercial-fleets-equipment.png": {
+  "width": 100,
+  "height": 100,
+  "mediaId": "67e6f1e2c5f22a3410aaddb2"
+ },
+ "/site-assets/icons/commercial-office-buildings.png": {
+  "width": 100,
+  "height": 100,
+  "mediaId": "67e6f1e230a81c0972f4b7d7"
+ },
+ "/site-assets/icons/commercial-parking-lots.png": {
+  "width": 100,
+  "height": 100,
+  "mediaId": "67e6f1e299a78ce09fa18590"
+ },
+ "/site-assets/icons/commercial-storefronts.png": {
+  "width": 100,
+  "height": 100,
+  "mediaId": "67e6f1e2f523c77aef168b85"
+ },
+ "/site-assets/icons/commercial-universities-schools.png": {
+  "width": 100,
+  "height": 100,
+  "mediaId": "67e6f1e21870f446fc43e475"
+ },
+ "/site-assets/icons/residential-driveways-walkways.png": {
+  "width": 100,
+  "height": 100,
+  "mediaId": "67e5d1731870f4d81842603c"
+ },
+ "/site-assets/icons/residential-fences.png": {
+  "width": 100,
+  "height": 100,
+  "mediaId": "67e5d17313c4b6e8f10e1367"
+ },
+ "/site-assets/icons/residential-gutters.png": {
+  "width": 100,
+  "height": 100,
+  "mediaId": "67e5d17382c9d81902c05a6e"
+ },
+ "/site-assets/icons/residential-house-washing.png": {
+  "width": 100,
+  "height": 100,
+  "mediaId": "67e5d173e519ed4aac23c20e"
+ },
+ "/site-assets/icons/residential-patios-decks.png": {
+  "width": 100,
+  "height": 100,
+  "mediaId": "67e5d17382c9d8a94dc05a6f"
+ },
+ "/site-assets/icons/residential-roofs.png": {
+  "width": 100,
+  "height": 100,
+  "mediaId": "67e5d1731870f4278742603d"
+ },
+ "/site-assets/process/step-1-get-your-free-quote.png": {
+  "width": 600,
+  "height": 500,
+  "mediaId": "67e1c995326d1536d466829c"
+ },
+ "/site-assets/process/step-2-we-show-up-on-time.png": {
+  "width": 600,
+  "height": 500,
+  "mediaId": "67e1c9959643c1da8d5e64d6"
+ },
+ "/site-assets/process/step-3-enjoy-the-results.png": {
+  "width": 600,
+  "height": 500,
+  "mediaId": "67e1c9951870f48a5439f666"
+ },
+ "/site-assets/seo/og-default.png": {
+  "width": 1404,
+  "height": 1274,
+  "mediaId": "67e5c44513c4b65c7e0de035"
+ },
+ "/site-assets/service-areas/amory.jpg": {
+  "width": 1400,
+  "height": 1400,
+  "mediaId": "67ed81c2585902c1047c3917"
+ },
+ "/site-assets/service-areas/baldwyn.jpg": {
+  "width": 1400,
+  "height": 826,
+  "mediaId": "67ed81c2f87cf8f7e9daae22"
+ },
+ "/site-assets/service-areas/fulton.jpg": {
+  "width": 1400,
+  "height": 932,
+  "mediaId": "67ed81c2e17b41bad397334a"
+ },
+ "/site-assets/service-areas/new-albany.jpg": {
+  "width": 1400,
+  "height": 1152,
+  "mediaId": "67ed81c2e17b41c895973349"
+ },
+ "/site-assets/service-areas/oxford.jpg": {
+  "width": 1400,
+  "height": 787,
+  "mediaId": "67ed81c2d95624eb6cff2c75"
+ },
+ "/site-assets/service-areas/pontotoc.jpg": {
+  "width": 1400,
+  "height": 1050,
+  "mediaId": "67ed81c113c4b65e911ee4dc"
+ },
+ "/site-assets/service-areas/saltillo.jpg": {
+  "width": 1400,
+  "height": 1048,
+  "mediaId": "67ed81c2585902304a7c3918"
+ },
+ "/site-assets/service-areas/tupelo.jpg": {
+  "width": 1400,
+  "height": 1051,
+  "mediaId": "67ed81c1b59b0258c0bcaf6c"
+ },
+ "/site-assets/services/commercial-pressure-washing-card.png": {
+  "width": 600,
+  "height": 500,
+  "mediaId": "67dd9350eba398efd61d9927"
+ },
+ "/site-assets/services/driveway-concrete-cleaning-card.png": {
+  "width": 600,
+  "height": 500,
+  "mediaId": "67dd934de3e48619613b4999"
+ },
+ "/site-assets/services/fleet-washing-card.png": {
+  "width": 600,
+  "height": 500,
+  "mediaId": "67dd935482e149b3dbed473f"
+ },
+ "/site-assets/services/gutter-cleaning-card.png": {
+  "width": 600,
+  "height": 500,
+  "mediaId": "67dd93584bc20a63d1093e09"
+ },
+ "/site-assets/services/house-washing-card.png": {
+  "width": 600,
+  "height": 500,
+  "mediaId": "67dd9345e4e645e4938741a1"
+ },
+ "/site-assets/services/roof-washing-card.png": {
+  "width": 600,
+  "height": 500,
+  "mediaId": "67dd935c4bc20a06cd093e11"
+ },
+ "/site-assets/third-party/amory-ms-downtown.jpg": {
+  "width": 1400,
+  "height": 787
+ },
+ "/site-assets/third-party/baldwyn-ms.jpg": {
+  "width": 1050,
+  "height": 1400
+ },
+ "/site-assets/third-party/fulton-ms.jpg": {
+  "width": 975,
+  "height": 1400
+ },
+ "/site-assets/third-party/google-five-star-rating.jpg": {
+  "width": 1400,
+  "height": 719
+ },
+ "/site-assets/third-party/new-albany-ms-downtown.jpg": {
+  "width": 1400,
+  "height": 874
+ },
+ "/site-assets/third-party/oxford-delta-gamma-house.jpg": {
+  "width": 1400,
+  "height": 1050
+ },
+ "/site-assets/third-party/saltillo-ms.jpg": {
+  "width": 1400,
+  "height": 1400
+ },
+ "/site-assets/third-party/tupelo-fairpark-statues.jpg": {
+  "width": 1400,
+  "height": 932
+ },
+ "/site-assets/commercial/church-campus.webp": {
+  "width": 1512,
+  "height": 666,
+  "mediaId": "67e6f516e519ed59ce2536b4"
+ },
+ "/site-assets/clients/ace-hardware.png": {
+  "width": 1200,
+  "height": 739,
+  "mediaId": "67e6f6bb30a81c057cf4c382"
+ },
+ "/site-assets/heroes/contact-us-background.jpg": {
+  "width": 1600,
+  "height": 1200,
+  "mediaId": "67dc7ab6b01e2f7682a0c383"
+ }
+}
