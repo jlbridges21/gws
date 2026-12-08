@@ -1,10 +1,11 @@
-import type { Author, Category, Page, PageKey, Post, ServiceArea, SiteContent } from '@/content/schema';
+import type { Author, Category, LocalService, Page, PageKey, Post, ServiceArea, SiteContent } from '@/content/schema';
 import { pageEntries } from '@/content/schema';
 import { allTags, normalizePath, publishedPosts, SERVICE_AREA_PATH_RE } from '@/content/paths';
 
 export type Resolved =
   | { kind: 'page'; key: PageKey; page: Page; path: string }
   | { kind: 'serviceArea'; area: ServiceArea; path: string }
+  | { kind: 'localService'; local: LocalService; area: ServiceArea; page: Page; path: string }
   | { kind: 'post'; post: Post; path: string }
   | { kind: 'blogIndex'; posts: Post[]; path: string }
   | { kind: 'category'; category: Category; posts: Post[]; path: string }
@@ -37,6 +38,12 @@ export function resolvePath(content: SiteContent, rawPath: string): Resolved | n
     if (m) {
       const area = content.collections.serviceAreas.find((a) => a.slug === m[1] && a.published);
       if (area) return { kind: 'serviceArea', area, path };
+    }
+    const local = content.collections.localServices.find((l) => l.slug === segs[0] && l.published);
+    if (local) {
+      const area = content.collections.serviceAreas.find((a) => a.id === local.areaId);
+      const page = content.pages[local.serviceKey];
+      if (area && page) return { kind: 'localService', local, area, page, path };
     }
   }
   if (segs.length === 2 && segs[0] === 'post') {
@@ -75,6 +82,8 @@ export function previewPageKey(r: Resolved): string {
       return r.key;
     case 'serviceArea':
       return `serviceArea:${r.area.id}`;
+    case 'localService':
+      return `localService:${r.local.id}`;
     case 'post':
       return `post:${r.post.id}`;
     case 'category':

@@ -7,7 +7,7 @@ import { C, IMG, PHONE, QUOTE, cta, faq, g, process, sec } from './kit';
  * FAQ (FAQPage schema), links to every city page and related articles.
  */
 
-type ServicePageKey = 'houseWashing' | 'roofCleaning' | 'concreteCleaning' | 'deckFenceCleaning' | 'gutterCleaning';
+type ServicePageKey = 'houseWashing' | 'roofCleaning' | 'concreteCleaning' | 'deckFenceCleaning' | 'gutterCleaning' | 'fleetWashing' | 'parkingLotCleaning';
 
 export const SERVICE_PAGE_PATHS: Record<ServicePageKey, string> = {
   houseWashing: '/house-washing',
@@ -15,12 +15,15 @@ export const SERVICE_PAGE_PATHS: Record<ServicePageKey, string> = {
   concreteCleaning: '/driveway-concrete-cleaning',
   deckFenceCleaning: '/deck-fence-cleaning',
   gutterCleaning: '/gutter-cleaning',
+  fleetWashing: '/fleet-washing',
+  parkingLotCleaning: '/parking-lot-sidewalk-cleaning',
 };
 
 const chrome = { header: 'default', footer: 'default', mobilePhoneBar: false } as const;
 
-function areas(prefix: string, c: SiteContent, service: string) {
+function areas(prefix: string, c: SiteContent, service: string, serviceKey?: ServicePageKey) {
   return sec(prefix, 'mAreas', {
+    serviceKey,
     heading: `${service} near you`,
     intro: `Based in Tupelo, we provide ${service.toLowerCase()} across Northeast Mississippi. Pick your city for local details.`,
     areaIds: c.collections.serviceAreas.filter((a) => a.published).map((a) => a.id),
@@ -106,7 +109,7 @@ function houseWashing(c: SiteContent): Page {
         { q: 'Do I need to be home?', a: 'No. We just need access to an outdoor water spigot and the areas being cleaned. We’ll confirm the details with you beforehand and send photos when we’re done if you’d like.' },
         { q: 'How long does a house wash take?', a: 'Most single-family homes take two to four hours. Larger or multi-story homes, or adding the roof and concrete, can take most of a day.' },
       ]),
-      areas('hw-areas', c, 'House washing'),
+      areas('hw-areas', c, 'House washing', 'houseWashing'),
       related('hw-posts', c, ['house-washing-tupelo-ms-homeowners-guide', 'remove-red-clay-stains-siding-brick-mississippi', 'mildew-algae-siding-north-mississippi', 'brick-house-washing-tupelo-ms', 'soft-washing-vs-pressure-washing-tupelo']),
       cta('hw-cta', 'Get a free house washing quote', 'quick_quote', IMG.contact),
     ],
@@ -178,7 +181,7 @@ function roofCleaning(c: SiteContent): Page {
         { q: 'Do the streaks disappear right away?', a: 'Most of the streaking is gone the same day. Heavier moss and lichen keep breaking down and washing away with the next few rains, so the roof often looks even better a few weeks later.' },
         { q: 'Is it safe for my landscaping?', a: 'Yes. We pre-wet and rinse plants, run water through downspouts and take care around beds and gardens.' },
       ]),
-      areas('rc-areas', c, 'Roof cleaning'),
+      areas('rc-areas', c, 'Roof cleaning', 'roofCleaning'),
       related('rc-posts', c, ['roof-cleaning-oxford-ms-black-streaks', 'soft-washing-vs-pressure-washing-tupelo', 'mildew-algae-siding-north-mississippi', 'is-pressure-washing-safe-plants-pets-kids']),
       cta('rc-cta', 'Get a free roof cleaning quote', 'quick_quote', IMG.contact),
     ],
@@ -250,7 +253,7 @@ function concreteCleaning(c: SiteContent): Page {
         { q: 'Can you clean brick pavers without washing out the sand?', a: 'Yes. We adjust pressure for pavers and can recommend re-sanding joints if they were already low.' },
         { q: 'How soon can I drive or walk on it?', a: 'Right away for walking. We usually suggest waiting until it’s dry to park on it, which is often within an hour or two in good weather.' },
       ]),
-      areas('cc-areas', c, 'Driveway cleaning'),
+      areas('cc-areas', c, 'Driveway cleaning', 'concreteCleaning'),
       related('cc-posts', c, ['driveway-concrete-cleaning-tupelo-ms', 'keep-concrete-clean-after-pressure-washing-tupelo', 'sidewalk-parking-lot-gum-removal-tupelo-ms', 'diy-vs-professional-pressure-washing-mississippi']),
       cta('cc-cta', 'Get a free driveway cleaning quote', 'quick_quote', IMG.contact),
     ],
@@ -273,7 +276,7 @@ function deckFenceCleaning(c: SiteContent): Page {
         variant: 'page',
         heading: 'Deck & fence cleaning in Tupelo, Oxford & Northeast Mississippi',
         subheading: 'Gray, green and grimy wood and vinyl brought back to life — cleaned gently so boards don’t fuzz, splinter or gouge.',
-        background: g('abab2a', 1400, 1338, 'Wooden dock deck after cleaning'),
+        background: IMG.about,
         primary: QUOTE,
         secondary: PHONE,
         trust: [],
@@ -312,7 +315,7 @@ function deckFenceCleaning(c: SiteContent): Page {
         { q: 'Can you clean a vinyl fence that’s turned green?', a: 'Yes — green growth on vinyl comes off well with a soft wash and gentle rinse, and the fence looks close to new.' },
         { q: 'Do you clean boat docks?', a: 'Yes. We clean docks and piers on area lakes and take extra care to protect the water and surrounding shoreline.' },
       ]),
-      areas('df-areas', c, 'Deck and fence cleaning'),
+      areas('df-areas', c, 'Deck and fence cleaning', 'deckFenceCleaning'),
       related('df-posts', c, ['deck-fence-cleaning-oxford-ms', 'pollen-cleaning-north-mississippi-home-porch', 'best-time-to-pressure-wash-house-mississippi']),
       cta('df-cta', 'Get a free deck or fence cleaning quote', 'quick_quote', IMG.contact),
     ],
@@ -335,7 +338,7 @@ function gutterCleaning(c: SiteContent): Page {
         variant: 'page',
         heading: 'Gutter cleaning in Tupelo, Oxford & Northeast Mississippi',
         subheading: 'Clogged gutters overflow into your foundation, rot fascia boards and stain siding. We clear them out and make the outside shine too.',
-        background: g('953efe', 1400, 1254, 'Clean garage and gutters after washing'),
+        background: IMG.lift,
         primary: QUOTE,
         secondary: PHONE,
         trust: [],
@@ -367,9 +370,127 @@ function gutterCleaning(c: SiteContent): Page {
         { q: 'Can you do gutters and a house wash on the same visit?', a: 'Yes, and it’s the best way to do it: we clean the gutters first, then wash the house so any debris that falls is rinsed away.' },
       ]),
       reviews('gc-reviews', c, ['brad-hollinger', 'kyle-cofer', 'ronald-oswalt'], 'What customers say'),
-      areas('gc-areas', c, 'Gutter cleaning'),
+      areas('gc-areas', c, 'Gutter cleaning', 'gutterCleaning'),
       related('gc-posts', c, ['gutter-cleaning-tupelo-ms', 'how-often-pressure-wash-house-mississippi', 'house-washing-tupelo-ms-homeowners-guide']),
       cta('gc-cta', 'Get a free gutter cleaning quote', 'quick_quote', IMG.contact),
+    ],
+  };
+}
+
+
+function fleetWashing(c: SiteContent): Page {
+  return {
+    path: SERVICE_PAGE_PATHS.fleetWashing,
+    title: 'Fleet Washing',
+    chrome,
+    seo: {
+      title: 'Fleet Washing in Tupelo & Northeast Mississippi | On-Site',
+      description: 'On-site fleet washing in Tupelo, Oxford and Northeast Mississippi. Trucks, trailers, vans and equipment washed at your lot on your schedule. Free quotes.',
+      keywords: 'fleet washing tupelo ms, truck washing mississippi, trailer washing, equipment washing, mobile fleet wash northeast mississippi',
+      noindex: false,
+    },
+    sections: [
+      sec('fw-hero', 'mHero', {
+        variant: 'page',
+        heading: 'Fleet washing in Tupelo & Northeast Mississippi',
+        subheading: 'Your trucks are rolling billboards. We wash trucks, trailers, vans and equipment right at your lot — early mornings, evenings or weekends.',
+        background: IMG.truck,
+        primary: QUOTE,
+        secondary: PHONE,
+        trust: [],
+      }),
+      sec('fw-intro', 'mSplit', {
+        heading: 'Clean trucks without the trip to a truck wash',
+        body: '<p>Road film, red clay and diesel soot make a fleet look neglected fast — and customers notice. Driving every unit to a truck wash costs hours of drive time and lost work.</p><p>We bring the water, equipment and crew to you and wash each vehicle on site, so your trucks are clean and back on the road without anyone leaving the yard. Regular schedules keep the whole fleet looking sharp without anyone having to remember to call.</p>',
+        bullets: ['Box trucks, pickups and service vans', 'Trailers, wash-out and equipment trailers', 'Heavy equipment and machinery', 'Weekly, bi-weekly or monthly schedules', 'Washed at your lot, around your hours'],
+        image: IMG.truck,
+        imageSide: 'right',
+        button: QUOTE,
+        tone: 'white',
+      }),
+      sec('fw-why', 'mFeatures', {
+        heading: 'Why businesses wash their fleet with us',
+        tone: 'navy',
+        items: [
+          { title: 'No downtime', text: 'We work early, late or on weekends so trucks are ready when your crews are.', icon: 'clock' },
+          { title: 'Your brand, looking sharp', text: 'Clean trucks make a better first impression on every job site.', icon: 'star' },
+          { title: 'Protects your investment', text: 'Removing road salt, grime and clay helps paint, decals and metal last.', icon: 'shield' },
+          { title: 'On a schedule', text: 'Set it once — we show up on a recurring schedule you choose.', icon: 'calendar' },
+        ],
+      }),
+      process('fw-process', 'mist'),
+      reviews('fw-reviews', c, ['foster-golden', 'david-bibeau', 'brad-hollinger'], 'What business owners say'),
+      faq('fw-faq', 'Fleet washing questions', [
+        { q: 'Do you wash vehicles at our location?', a: 'Yes. We come to your lot or yard with our own water and equipment, so your drivers never have to leave.' },
+        { q: 'Can you wash outside business hours?', a: 'Yes. Most fleet washes are done early in the morning, in the evening or on weekends so trucks are clean before the workday.' },
+        { q: 'How often should a fleet be washed?', a: 'Most local fleets do well with a wash every one to four weeks, depending on how much road and job-site grime they pick up. We’ll recommend a schedule.' },
+        { q: 'What does fleet washing cost?', a: 'Pricing depends on the number and size of vehicles and how often we wash them. Recurring schedules cost less per wash. Quotes are free.' },
+      ]),
+      areas('fw-areas', c, 'Fleet washing', 'fleetWashing'),
+      related('fw-posts', c, ['fleet-washing-tupelo-ms', 'tupelo-commercial-pressure-washing', 'commercial-pressure-washing-schedule']),
+      cta('fw-cta', 'Get a free fleet washing quote', 'quick_quote', IMG.truck),
+    ],
+  };
+}
+
+function parkingLotCleaning(c: SiteContent): Page {
+  return {
+    path: SERVICE_PAGE_PATHS.parkingLotCleaning,
+    title: 'Parking Lot & Sidewalk Cleaning',
+    chrome,
+    seo: {
+      title: 'Parking Lot & Sidewalk Cleaning | Tupelo & Oxford, MS',
+      description: 'Commercial sidewalk, storefront, drive-thru and parking lot cleaning in Tupelo, Oxford and Northeast Mississippi. Gum and stain removal. Free quotes.',
+      keywords: 'sidewalk cleaning tupelo ms, parking lot pressure washing, gum removal mississippi, storefront sidewalk cleaning, drive thru cleaning oxford ms, dumpster pad cleaning',
+      noindex: false,
+    },
+    sections: [
+      sec('pl-hero', 'mHero', {
+        variant: 'page',
+        heading: 'Parking lot & sidewalk cleaning in Tupelo, Oxford & Northeast Mississippi',
+        subheading: 'Gum, grease, oil and grime removed from sidewalks, entrances, drive-thrus, dumpster pads and parking areas — after hours, so customers never notice.',
+        background: IMG.commercial,
+        primary: QUOTE,
+        secondary: PHONE,
+        trust: [],
+      }),
+      sec('pl-intro', 'mSplit', {
+        heading: 'First impressions start at the curb',
+        body: '<p>Customers judge a business before they reach the door. Blackened gum spots, grease trails from the drive-thru, oil-stained parking spaces and a smelly dumpster pad all say “nobody’s looking after this place.”</p><p>We use commercial hot-water and surface-cleaning equipment to remove gum, grease and grime from concrete, treat stains and leave walkways safer underfoot. Work is scheduled before opening or after closing so it never gets in your customers’ way.</p>',
+        bullets: ['Storefront sidewalks and entrances', 'Gum removal', 'Drive-thru lanes and grease stains', 'Dumpster pads and loading areas', 'Parking spaces, curbs and garages'],
+        compare: C.entrance,
+        imageSide: 'right',
+        button: QUOTE,
+        tone: 'white',
+      }),
+      sec('pl-why', 'mFeatures', {
+        heading: 'Cleaner, safer and on your schedule',
+        tone: 'navy',
+        items: [
+          { title: 'After hours', text: 'We work before opening or after closing so there is no disruption.', icon: 'clock' },
+          { title: 'Safer walkways', text: 'Removing grease, algae and grime reduces slips at your entrance.', icon: 'shield' },
+          { title: 'Gum and stains', text: 'Hot water and surface cleaners lift gum and set-in stains evenly.', icon: 'sparkle' },
+          { title: 'Recurring plans', text: 'Monthly or quarterly visits keep high-traffic areas clean year-round.', icon: 'calendar' },
+        ],
+      }),
+      sec('pl-results', 'mBeforeAfter', {
+        heading: 'Commercial concrete before & after',
+        intro: 'Drag to compare.',
+        items: [C.entrance, C.concrete, C.facade, C.driveway],
+        button: { label: 'See more results', href: '/gallery' },
+        tone: 'mist',
+      }),
+      process('pl-process', 'white'),
+      reviews('pl-reviews', c, ['david-bibeau', 'foster-golden', 'brad-hollinger'], 'What business owners say'),
+      faq('pl-faq', 'Parking lot & sidewalk cleaning questions', [
+        { q: 'Can you remove chewing gum from sidewalks?', a: 'Yes. Hot water and the right equipment remove most gum completely, including old, flattened gum spots.' },
+        { q: 'When do you do the work?', a: 'Usually before you open or after you close, so customers and staff aren’t affected.' },
+        { q: 'Do you clean drive-thru lanes and dumpster pads?', a: 'Yes. We degrease drive-thru lanes and clean and deodorize dumpster pads and loading areas.' },
+        { q: 'Do you offer recurring service?', a: 'Yes. Many businesses schedule monthly or quarterly cleanings so entrances and walkways stay clean without anyone having to remember to call.' },
+      ]),
+      areas('pl-areas', c, 'Sidewalk and parking lot cleaning', 'parkingLotCleaning'),
+      related('pl-posts', c, ['sidewalk-parking-lot-gum-removal-tupelo-ms', 'storefront-cleaning-mistakes', 'commercial-concrete-cleaning-liability', 'restaurant-exterior-cleaning-oxford-tupelo-ms']),
+      cta('pl-cta', 'Get a free commercial cleaning quote', 'quick_quote', IMG.commercial),
     ],
   };
 }
@@ -382,5 +503,7 @@ export function servicePages(c: SiteContent): Record<ServicePageKey, Page> {
     concreteCleaning: concreteCleaning(c),
     deckFenceCleaning: deckFenceCleaning(c),
     gutterCleaning: gutterCleaning(c),
+    fleetWashing: fleetWashing(c),
+    parkingLotCleaning: parkingLotCleaning(c),
   };
 }

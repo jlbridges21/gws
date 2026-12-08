@@ -66,3 +66,61 @@ links and 31 local articles. The rest happens off the website:
 - More unique before/after photos per service and per city (some photos repeat across pages).
 - Gallery filters by service, and replacing photos that have "Before/After" text burned in.
 - A professional team-at-work photo for About.
+
+---
+
+# Round 2 — contact page, city pages and site structure
+
+## Contact page
+**Critique.** A full-width banner pushed the form below the fold. The form was long, with no sense of
+what happens after submitting. Calling and texting, which most local customers prefer, weren't prominent,
+and nothing reassuring sat next to the form.
+
+**Changes.**
+- New contact layout:
+  - The page heading and the quote form sit at the top of the page.
+  - Big **Call** and **Text photos** buttons. Texting a photo is the fastest way to get a ballpark.
+  - A three-step "What happens next".
+  - A Google rating line and reassurance points.
+- On phones, the form comes right after the heading, with the call and text buttons below it.
+- Reviews, a map with every city, and FAQs follow the form.
+
+## City pages (e.g. Saltillo)
+**Critique.**
+- The pages were the old site's text blocks in one long column.
+- City seals and logos rendered full width.
+- Services appeared as plain bullet lists.
+- City pages weren't in the menu.
+
+**Changes.**
+- A full redesign:
+  - A banner with trust points.
+  - A lead section with a framed city photo.
+  - **Photo cards for every service in that city.** They link to the city's own service page when there is one.
+  - Local text reorganized into readable cards. Duplicate service lists, reviews and quote boxes were removed.
+  - Before-and-after photos and reviews that don't mention other towns.
+  - A city FAQ, with FAQ markup that Google reads.
+  - A quote form and nearby towns.
+- New **Service areas** menu listing every city. Services and Service areas are now the first two menu items.
+
+## Service-in-city pages: the SEO recommendation
+Creating every combination (7 services × 8 cities = 56 pages) would produce near-identical "doorway pages".
+Google's spam policies specifically target those, and they can drag the whole site down.
+
+The approach used instead:
+1. **Service pages:** one strong page per service. There are now 7, with new **Fleet washing** and
+   **Parking lot & sidewalk cleaning** pages.
+2. **City pages:** one strong page per city, covering all services in that town.
+3. **Service-in-city pages:** only where search volume and genuinely local things to say exist, which means
+   **Tupelo and Oxford**. That makes 10 pages, such as /gutter-cleaning-tupelo-ms and /house-washing-oxford-ms.
+   Each page has:
+   - Its own written content: Tupelo's red clay and pine pollen; Oxford's rentals, move-in dates and game days.
+   - Its own local FAQ.
+   - Before-and-after photos, what's included, reviews, Service and FAQ markup, and links to the other
+     services in that city.
+
+Service pages now link each city to its local service page when one exists.
+
+**Adding more service-in-city pages later:** use Sites → Content → **Services by City** → Add. Only add one
+when there's enough work in that town to write something specific about it. Saltillo is the likely next
+candidate.

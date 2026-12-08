@@ -1,6 +1,7 @@
 import type { ImageRef, Page, Post, Section, SiteContent } from '../schema';
 import { pageEntries } from '../schema';
 import { servicePages, SERVICE_PAGE_PATHS } from './service-pages';
+import { localServices } from './local-services';
 import { C, IMG, PHONE, QUOTE, TRUST, cta, faq, g, img, process, resetIds, sec } from './kit';
 import postsA from './posts/batch-a.json';
 import postsB from './posts/batch-b.json';
@@ -303,17 +304,24 @@ function galleryPage(prev: Page): Page {
 function contactPage(prev: Page, c: SiteContent): Page {
   return {
     ...prev,
-    seo: { ...prev.seo, title: 'Free Pressure Washing Quote | Tupelo & Oxford, MS', description: 'Get a fast, free pressure washing quote in Tupelo, Oxford and Northeast Mississippi. Add photos for a same-day ballpark, or call 662.584.6019.' },
+    seo: { ...prev.seo, title: 'Free Pressure Washing Quote | Tupelo & Oxford, MS', description: 'Get a fast, free pressure washing quote in Tupelo, Oxford and Northeast Mississippi. Call or text 662.584.6019, or send photos for a same-day ballpark.' },
     sections: [
-      sec('con-hero', 'mHero', { variant: 'page', compact: true, heading: 'Get a fast, free quote', subheading: 'Top-rated pressure washing in Northeast Mississippi. Add a few photos and we can often give you a ballpark on the first call.', background: IMG.contact, primary: { label: 'Start your quote', href: '#quote' }, secondary: PHONE, trust: [] }),
-      sec('con-form', 'mCta', {
-        heading: 'Tell us about your project',
-        text: 'Fill out the form and a member of our team will reach out as soon as possible to confirm your details and answer any questions.',
-        points: ['No waiting, no hassle', 'Honest pricing — no hidden fees', '5-star rated service in Tupelo', 'Guaranteed results — if you’re not satisfied, we’ll make it right'],
+      sec('con-main', 'mContact', {
+        heading: 'Get your free quote',
+        intro: 'Tell us what needs cleaning and we’ll get back to you quickly with honest, upfront pricing. Prefer to talk? Call or text — photos help us quote faster.',
         formKey: 'free_quote',
+        formHeading: 'Request your free quote',
+        steps: [
+          { title: 'Send your request', text: 'Use the form, call, or text a few photos of what needs cleaning.' },
+          { title: 'Get your price', text: 'We confirm the details — often with a ballpark the same day — and visit first if needed.' },
+          { title: 'Pick a day', text: 'We schedule around you, show up on time and leave everything spotless.' },
+        ],
+        points: ['Free, no-obligation quotes', 'Fully insured, locally owned in Tupelo', 'If you’re not happy, we make it right'],
+        background: IMG.contact,
       }),
-      sec('con-areas', 'mAreas', { heading: 'Where we work', intro: 'Based in Tupelo and serving all of Northeast Mississippi.', areaIds: c.collections.serviceAreas.filter((a) => a.published).map((a) => a.id), mapEmbedUrl: mapUrl(c), tone: 'mist' }),
-      faq('con-faq', 'Before you reach out', HOME_FAQ.slice(0, 4)),
+      sec('con-reviews', 'mReviews', { heading: 'Why neighbors call us first', testimonialIds: ['kyle-cofer', 'rob-caldwell', 'diane-thomas'].filter((id) => c.collections.testimonials.some((t) => t.id === id)), tone: 'white' }),
+      sec('con-areas', 'mAreas', { heading: 'Where we work', intro: 'Based in Tupelo and serving all of Northeast Mississippi. Not sure you’re in range? Just ask.', areaIds: c.collections.serviceAreas.filter((a) => a.published).map((a) => a.id), mapEmbedUrl: mapUrl(c), tone: 'mist' }),
+      faq('con-faq', 'Before you reach out', HOME_FAQ.slice(0, 5)),
     ],
   };
 }
@@ -423,18 +431,20 @@ export function buildRedesign(live: SiteContent): SiteContent {
   }
 
   // Navigation: friendlier labels; the services menu lists every service page.
+  const cityLinks = c.collections.serviceAreas.filter((a) => a.published).map((a) => ({ label: `${a.name}, ${a.state}`, href: `/pressure-washing-${a.slug}-ms` }));
   c.navigation.header.items = [
-    { label: 'Home', href: '/', children: [] },
     { label: 'Services', href: '/residential', children: [
       { label: 'House washing', href: SERVICE_PAGE_PATHS.houseWashing },
       { label: 'Roof cleaning', href: SERVICE_PAGE_PATHS.roofCleaning },
       { label: 'Driveway & concrete cleaning', href: SERVICE_PAGE_PATHS.concreteCleaning },
       { label: 'Deck & fence cleaning', href: SERVICE_PAGE_PATHS.deckFenceCleaning },
       { label: 'Gutter cleaning', href: SERVICE_PAGE_PATHS.gutterCleaning },
-      { label: 'All residential services', href: '/residential' },
       { label: 'Commercial pressure washing', href: '/commercial-services' },
-      { label: 'Service area', href: '/service-area' },
+      { label: 'Fleet washing', href: SERVICE_PAGE_PATHS.fleetWashing },
+      { label: 'Parking lot & sidewalk cleaning', href: SERVICE_PAGE_PATHS.parkingLotCleaning },
+      { label: 'All residential services', href: '/residential' },
     ] },
+    { label: 'Service areas', href: '/service-area', children: [...cityLinks, { label: 'All service areas & map', href: '/service-area' }] },
     { label: 'Our work', href: '/gallery', children: [] },
     { label: 'About', href: '/about-us', children: [] },
     { label: 'Articles', href: '/blog', children: [] },
@@ -452,6 +462,10 @@ export function buildRedesign(live: SiteContent): SiteContent {
   c.pages.serviceArea = serviceAreaPage(c.pages.serviceArea, c);
   c.pages.articles = articlesPage(c.pages.articles);
   Object.assign(c.pages, servicePages(c));
+  c.collections.localServices = localServices(c);
+  for (const [name, id] of [['Fleet Washing', 'fleet-washing'], ['Parking Lot & Sidewalk Cleaning', 'parking-lot-cleaning']] as const) {
+    if (!c.collections.services.some((s) => s.name === name)) c.collections.services.push({ id, name, href: serviceHref(name) });
+  }
   for (const [, page] of pageEntries(c)) page.chrome = { ...page.chrome, header: 'default', footer: 'default' };
   return c;
 }
@@ -459,6 +473,8 @@ export function buildRedesign(live: SiteContent): SiteContent {
 /** Where each service in the services list should link. */
 function serviceHref(name: string): string {
   const n = name.toLowerCase();
+  if (n.includes('fleet')) return SERVICE_PAGE_PATHS.fleetWashing;
+  if (n.includes('parking') || n.includes('sidewalk')) return SERVICE_PAGE_PATHS.parkingLotCleaning;
   if (n.includes('commercial') || n.includes('power')) return '/commercial-services';
   if (n.includes('roof')) return SERVICE_PAGE_PATHS.roofCleaning;
   if (n.includes('gutter')) return SERVICE_PAGE_PATHS.gutterCleaning;

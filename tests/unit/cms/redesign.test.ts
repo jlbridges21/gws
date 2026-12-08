@@ -83,4 +83,30 @@ describe('website 2.0 redesign draft', () => {
   it('classic content has no service pages (they are optional)', () => {
     for (const key of SERVICE_PAGE_KEYS) expect(seedContent.pages[key]).toBeUndefined();
   });
+
+  it('adds unique service-in-city pages for Tupelo and Oxford that resolve and link to real pages', () => {
+    const locals = redesign.collections.localServices;
+    expect(locals).toHaveLength(10);
+    const slugs = locals.map((l) => l.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(slugs).toContain('gutter-cleaning-tupelo-ms');
+    expect(slugs).toContain('house-washing-oxford-ms');
+    const intros = new Set(locals.map((l) => l.introHtml));
+    expect(intros.size).toBe(locals.length); // no copy-pasted city pages
+    const paths = listSitePaths(redesign);
+    for (const l of locals) {
+      expect(paths).toContain(`/${l.slug}`);
+      const r = resolvePath(redesign, `/${l.slug}`);
+      expect(r?.kind, l.slug).toBe('localService');
+      expect(l.faq.length).toBeGreaterThanOrEqual(3);
+      expect(l.seo.title.length, l.slug).toBeLessThanOrEqual(70);
+      expect(l.seo.description!.length, l.slug).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it('has a contact page built around the quote form and a Service areas menu listing every city', () => {
+    expect(redesign.pages.contact.sections[0].type).toBe('mContact');
+    const menu = redesign.navigation.header.items.find((i) => i.label === 'Service areas')!;
+    for (const a of redesign.collections.serviceAreas.filter((x) => x.published)) expect(menu.children.map((c) => c.href)).toContain(`/pressure-washing-${a.slug}-ms`);
+  });
 });

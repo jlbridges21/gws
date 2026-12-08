@@ -75,6 +75,12 @@ export const MODERN_SECTION_SPECS: Record<ModernSectionType, SectionSpec> = {
     { key: 'compares', label: 'Featured before & afters', kind: 'list', itemLabel: 'Photo', itemFields: compareFields },
     { key: 'itemIds', label: 'Gallery photos (empty = all)', kind: 'reference', collection: 'gallery', multiple: true },
   ] },
+  mContact: { type: 'mContact', name: 'Contact & quote form', description: 'Page heading, quote form, call/text buttons and what happens next.', fields: [
+    t('heading', 'Page heading', 120), ta('intro', 'Intro', 400), t('formHeading', 'Form heading', 80),
+    { key: 'formKey', label: 'Form', kind: 'select', options: [{ value: 'free_quote', label: 'Free quote (full)' }, { value: 'quick_quote', label: 'Quick quote (short)' }] },
+    { key: 'steps', label: 'What happens next', kind: 'list', itemLabel: 'Step', itemFields: [t('title', 'Title', 80), ta('text', 'Text', 300)] },
+    lines('points', 'Reassurance points', 'Point'), img('background', 'Background photo (optional)'),
+  ] },
   mPosts: { type: 'mPosts', name: 'Articles', description: 'Newest blog posts, or the articles you pick.', fields: [t('heading', 'Heading', 120), ta('intro', 'Intro', 300), { key: 'limit', label: 'Number of posts', kind: 'number' }, lines('postSlugs', 'Show these articles instead of the newest (article web addresses, e.g. roof-cleaning-oxford-ms-black-streaks)', 'Article address'), link('button', 'Button'), tone] },
   mText: { type: 'mText', name: 'Text', description: 'Heading and text.', fields: [t('heading', 'Heading', 140), rt('body', 'Text'), tone] },
 };

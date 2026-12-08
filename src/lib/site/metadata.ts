@@ -12,6 +12,8 @@ export function seoFor(content: SiteContent, r: Resolved): Seo | null {
       return r.page.seo;
     case 'serviceArea':
       return r.area.seo;
+    case 'localService':
+      return r.local.seo;
     case 'post':
       return { ...r.post.seo, ogImage: r.post.seo.ogImage ?? r.post.coverImage };
     case 'blogIndex':

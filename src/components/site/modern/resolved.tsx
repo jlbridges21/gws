@@ -3,7 +3,7 @@ import { isModernSection } from '@/content/modern';
 import type { RenderCtx } from '../types';
 import { ModernShell } from './shell';
 import { renderModernSection } from './sections';
-import { ModernBlogList, ModernPost, ModernServiceArea } from './templates';
+import { ModernBlogList, ModernLocalService, ModernPost, ModernServiceArea } from './templates';
 import { PageRenderer } from '../page-renderer';
 import { SERVICE_PAGE_KEYS } from '@/content/schema';
 import { serviceAreaPath } from '@/content/paths';
@@ -38,6 +38,8 @@ export function ModernResolved({ resolved, ctx, page = 1, editor = false }: { re
     }
     case 'serviceArea':
       return <ModernShell ctx={ctx} editor={editor} footerCta={false}><ModernServiceArea area={resolved.area} ctx={ctx} /></ModernShell>;
+    case 'localService':
+      return <ModernShell ctx={ctx} editor={editor} footerCta={false}><ModernLocalService local={resolved.local} area={resolved.area} page={resolved.page} ctx={ctx} /></ModernShell>;
     case 'post':
       return <ModernShell ctx={ctx} editor={editor}><ModernPost post={resolved.post} ctx={ctx} /></ModernShell>;
     case 'blogIndex':

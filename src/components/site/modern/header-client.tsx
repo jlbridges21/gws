@@ -43,7 +43,7 @@ export function ModernNav({ items, phone, quote }: { items: Item[]; phone: { lab
                     {i.label}<Icon name="chevron" size={14} />
                   </button>
                   <div className="gm-sub" data-open={sub === i.label || undefined}>
-                    {i.href && i.href !== '#' && <Link href={i.href}>All services</Link>}
+                    {i.href && i.href !== '#' && !i.children.some((c) => c.href === i.href) && <Link href={i.href}>All {i.label.toLowerCase()}</Link>}
                     {i.children.map((c) => <Link key={c.href} href={c.href}>{c.label}</Link>)}
                   </div>
                 </>

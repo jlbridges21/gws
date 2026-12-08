@@ -118,6 +118,8 @@ export const MAreasSchema = z.object({
     intro: z.string().optional(),
     areaIds: z.array(z.string()),
     mapEmbedUrl: z.string().optional(),
+    /** On a service page: link each city to that service's city page when one exists. */
+    serviceKey: z.string().optional(),
     button: Link.optional(),
     tone: ModernToneSchema.default('mist'),
   }),
@@ -206,16 +208,31 @@ export const MTextSchema = z.object({
   data: z.object({ heading: z.string(), body: z.string(), tone: ModernToneSchema.default('white') }),
 });
 
+/** Contact page: the page's H1, the quote form up top, call/text options and what happens next. */
+export const MContactSchema = z.object({
+  ...base,
+  type: z.literal('mContact'),
+  data: z.object({
+    heading: z.string(),
+    intro: z.string().optional(),
+    formKey: z.string().default('free_quote'),
+    formHeading: z.string().default('Request your free quote'),
+    steps: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+    points: z.array(z.string()).default([]),
+    background: Image.optional(),
+  }),
+});
+
 export const MODERN_SECTION_SCHEMAS = [
   MHeroSchema, MServicesSchema, MSplitSchema, MProcessSchema, MBeforeAfterSchema, MReviewsSchema, MAreasSchema,
-  MFaqSchema, MCtaSchema, MFeaturesSchema, MTeamSchema, MLogosSchema, MGallerySchema, MPostsSchema, MTextSchema,
+  MFaqSchema, MCtaSchema, MFeaturesSchema, MTeamSchema, MLogosSchema, MGallerySchema, MPostsSchema, MTextSchema, MContactSchema,
 ] as const;
 
 export type ModernSection =
   | z.infer<typeof MHeroSchema> | z.infer<typeof MServicesSchema> | z.infer<typeof MSplitSchema> | z.infer<typeof MProcessSchema>
   | z.infer<typeof MBeforeAfterSchema> | z.infer<typeof MReviewsSchema> | z.infer<typeof MAreasSchema> | z.infer<typeof MFaqSchema>
   | z.infer<typeof MCtaSchema> | z.infer<typeof MFeaturesSchema> | z.infer<typeof MTeamSchema> | z.infer<typeof MLogosSchema>
-  | z.infer<typeof MGallerySchema> | z.infer<typeof MPostsSchema> | z.infer<typeof MTextSchema>;
+  | z.infer<typeof MGallerySchema> | z.infer<typeof MPostsSchema> | z.infer<typeof MTextSchema> | z.infer<typeof MContactSchema>;
 export type ModernSectionType = ModernSection['type'];
-export const MODERN_SECTION_TYPES: ModernSectionType[] = ['mHero', 'mServices', 'mSplit', 'mProcess', 'mBeforeAfter', 'mReviews', 'mAreas', 'mFaq', 'mCta', 'mFeatures', 'mTeam', 'mLogos', 'mGallery', 'mPosts', 'mText'];
+export const MODERN_SECTION_TYPES: ModernSectionType[] = ['mHero', 'mServices', 'mSplit', 'mProcess', 'mBeforeAfter', 'mReviews', 'mAreas', 'mFaq', 'mCta', 'mFeatures', 'mTeam', 'mLogos', 'mGallery', 'mPosts', 'mText', 'mContact'];
 export const isModernSection = (s: { type: string }): s is ModernSection => (MODERN_SECTION_TYPES as string[]).includes(s.type);

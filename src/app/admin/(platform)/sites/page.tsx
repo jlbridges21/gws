@@ -39,8 +39,9 @@ export default async function SitesOverviewPage() {
   // Drafts made before the service pages existed can be upgraded to the latest redesign.
   let redesignOutdated = false;
   if (redesign) {
-    const { data: r } = await supabase.from('website_versions').select('servicePath:content->pages->houseWashing->>path').eq('id', redesign.id).maybeSingle();
-    redesignOutdated = !(r as { servicePath?: string | null } | null)?.servicePath;
+    // Marker for the latest build: service-in-city pages (e.g. /house-washing-tupelo-ms).
+    const { data: r } = await supabase.from('website_versions').select('marker:content->collections->localServices->0->>slug').eq('id', redesign.id).maybeSingle();
+    redesignOutdated = !(r as { marker?: string | null } | null)?.marker;
   }
   return (
     <div className="space-y-6">
@@ -72,7 +73,7 @@ export default async function SitesOverviewPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-dashed border-primary/30 bg-primary/5 px-5 py-4">
           <div className="min-w-0">
             <h2 className="text-sm font-semibold">An improved redesign is available</h2>
-            <p className="mt-0.5 max-w-2xl text-sm text-slate-600">Adds dedicated pages for house washing, roof cleaning, driveway and concrete, deck and fence, and gutter cleaning, plus search improvements, better city pages and design fixes. Your edits to this draft would be replaced. The live website doesn’t change.</p>
+            <p className="mt-0.5 max-w-2xl text-sm text-slate-600">Adds a redesigned contact page, redesigned city pages, a Service areas menu, fleet washing and parking lot pages, and service-in-city pages for Tupelo and Oxford (like “Gutter cleaning in Tupelo”). Your edits to this draft would be replaced. The live website doesn’t change.</p>
           </div>
           <UpdateRedesignDraftButton id={redesign.id} />
         </div>

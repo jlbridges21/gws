@@ -234,6 +234,11 @@ export function MAreas({ s, ctx }: { s: S<'mAreas'>; ctx: RenderCtx }) {
   const d = s.data;
   const all = ctx.content.collections.serviceAreas;
   const areas = d.areaIds.map((id) => all.find((a) => a.id === id)).filter((a): a is NonNullable<typeof a> => !!a && a.published);
+  const locals = ctx.content.collections.localServices.filter((l) => l.published && l.serviceKey === d.serviceKey);
+  const areaHref = (a: (typeof areas)[number]) => {
+    const l = d.serviceKey ? locals.find((x) => x.areaId === a.id) : undefined;
+    return l ? `/${l.slug}` : serviceAreaPath(a.slug);
+  };
   return (
     <section className={`gm-section ${toneClass(d.tone)}`} data-section-id={s.id}>
       <div className={`gm-wrap ${d.mapEmbedUrl ? 'gm-areas-grid' : ''}`}>
@@ -242,7 +247,7 @@ export function MAreas({ s, ctx }: { s: S<'mAreas'>; ctx: RenderCtx }) {
           <ul className="gm-areas">
             {areas.map((a) => (
               <li key={a.id}>
-                <Link href={hrefFor(ctx, serviceAreaPath(a.slug))}>
+                <Link href={hrefFor(ctx, areaHref(a))}>
                   <span className="gm-area-photo">{(a.tileImage ?? a.hero.background) && <SiteImage image={a.tileImage ?? a.hero.background} fill sizes="200px" />}</span>
                   <span className="gm-area-name"><Icon name="pin" size={16} />{a.name}, {a.state}</span>
                 </Link>
@@ -432,6 +437,44 @@ export function MText({ s }: { s: S<'mText'> }) {
   );
 }
 
+export function MContact({ s, ctx, first }: { s: S<'mContact'>; ctx: RenderCtx; first: boolean }) {
+  const d = s.data;
+  const b = ctx.content.business;
+  const form = ctx.content.forms[d.formKey] ?? ctx.content.forms.quick_quote;
+  const H = first ? 'h1' : 'h2';
+  const digits = b.phone.replace(/\D/g, '').slice(-10);
+  return (
+    <section className="gm-contact" data-section-id={s.id} id="quote">
+      {d.background && <SiteImage image={d.background} fill priority={first} sizes="100vw" className="gm-contact-bg" />}
+      <div className="gm-wrap gm-contact-grid">
+        <div className="gm-contact-info gm-load">
+          <p className="gm-hero-rating"><Stars size={15} /> <span>5.0 on Google · 100+ reviews</span></p>
+          <H className="gm-h1">{d.heading}</H>
+          {d.intro && <p className="gm-hero-sub">{d.intro}</p>}
+          <div className="gm-contact-ways">
+            <a href={telHref(b.phone)} className="gm-contact-way"><span className="gm-contact-way-icon"><Icon name="phone" size={22} /></span><span><small>Call us</small><strong>{b.phone}</strong></span></a>
+            <a href={`sms:+1${digits}`} className="gm-contact-way"><span className="gm-contact-way-icon"><Icon name="chat" size={22} /></span><span><small>Text photos for a fast ballpark</small><strong>{b.phone}</strong></span></a>
+          </div>
+          {d.steps.length > 0 && (
+            <div className="gm-contact-next">
+              <h2>What happens next</h2>
+              <ol>{d.steps.map((st, i) => <li key={st.title}><span className="gm-step-num" aria-hidden>{i + 1}</span><div><strong>{st.title}</strong><p>{st.text}</p></div></li>)}</ol>
+            </div>
+          )}
+          {d.points.length > 0 && <ul className="gm-checks gm-checks-light">{d.points.map((p) => <li key={p}><Icon name="check" size={18} />{p}</li>)}</ul>}
+        </div>
+        <div className="gm-contact-form gm-load-late">
+          <div className="gm-form-card">
+            <h2 className="gm-contact-form-title">{d.formHeading}</h2>
+            <p className="gm-contact-form-sub">Takes about a minute. Only name, phone and email are required.</p>
+            {form ? <div className="gm-form"><LeadForm formKey={ctx.content.forms[d.formKey] ? d.formKey : 'quick_quote'} form={form} mode={ctx.mode} variant="wide" /></div> : <p>This form is not available.</p>}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function renderModernSection(s: ModernSection, ctx: RenderCtx, first: boolean) {
   switch (s.type) {
     case 'mHero': return <MHero s={s} ctx={ctx} first={first} />;
@@ -449,5 +492,6 @@ export function renderModernSection(s: ModernSection, ctx: RenderCtx, first: boo
     case 'mGallery': return <MGallery s={s} ctx={ctx} />;
     case 'mPosts': return <MPosts s={s} ctx={ctx} />;
     case 'mText': return <MText s={s} />;
+    case 'mContact': return <MContact s={s} ctx={ctx} first={first} />;
   }
 }

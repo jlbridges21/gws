@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .map((e) => ({
       url: `${base}${e.path === '/' ? '/' : e.path}`,
       lastModified: postDates.has(e.path) ? new Date(`${postDates.get(e.path)}T12:00:00Z`) : lastModified,
-      changeFrequency: e.kind === 'page' || e.kind === 'serviceArea' ? ('monthly' as const) : ('weekly' as const),
-      priority: e.path === '/' ? 1 : e.kind === 'page' || e.kind === 'serviceArea' ? 0.8 : e.kind === 'post' ? 0.6 : 0.3,
+      changeFrequency: e.kind === 'page' || e.kind === 'serviceArea' || e.kind === 'localService' ? ('monthly' as const) : ('weekly' as const),
+      priority: e.path === '/' ? 1 : e.kind === 'page' || e.kind === 'serviceArea' || e.kind === 'localService' ? 0.8 : e.kind === 'post' ? 0.6 : 0.3,
     }));
 }

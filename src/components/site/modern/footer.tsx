@@ -50,7 +50,7 @@ export function ModernFooter({ ctx, cta = true }: { ctx: RenderCtx; cta?: boolea
         </div>
         <nav aria-label="Services">
           <h3>Services</h3>
-          <ul>{services.slice(0, 9).map((s) => <li key={s.id}>{s.href ? <Link href={hrefFor(ctx, s.href)}>{s.name}</Link> : <span>{s.name}</span>}</li>)}</ul>
+          <ul>{services.slice(0, 12).map((s) => <li key={s.id}>{s.href ? <Link href={hrefFor(ctx, s.href)}>{s.name}</Link> : <span>{s.name}</span>}</li>)}</ul>
         </nav>
         <nav aria-label="Service areas">
           <h3>Service areas</h3>

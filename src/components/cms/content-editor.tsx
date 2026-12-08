@@ -28,7 +28,7 @@ type Target =
 const DEVICES = { desktop: { w: 1440, icon: Monitor, label: 'Desktop' }, tablet: { w: 768, icon: Tablet, label: 'Tablet' }, mobile: { w: 390, icon: Smartphone, label: 'Mobile' } } as const;
 type Device = keyof typeof DEVICES;
 
-const COLLECTION_ORDER: CollectionKey[] = ['services', 'serviceAreas', 'testimonials', 'gallery', 'posts', 'categories', 'authors'];
+const COLLECTION_ORDER: CollectionKey[] = ['services', 'serviceAreas', 'localServices', 'testimonials', 'gallery', 'posts', 'categories', 'authors'];
 
 function initialTarget(i: { page?: string; section?: string; collection?: string; item?: string; global?: string }): Target {
   if (i.page === 'business' || i.global === 'business') return { kind: 'global', key: 'business' };
@@ -46,6 +46,7 @@ function previewPath(c: SiteContent, t: Target, lastPage: PageKey): string {
   switch (t.collection) {
     case 'serviceAreas': { const a = c.collections.serviceAreas.find((x) => x.id === item) ?? c.collections.serviceAreas[0]; return a ? serviceAreaPath(a.slug) : c.pages.serviceArea.path; }
     case 'posts': { const p = c.collections.posts.find((x) => x.id === item); return p ? postPath(p.slug) : c.blog.indexPath; }
+    case 'localServices': { const l = c.collections.localServices.find((x) => x.id === item) ?? c.collections.localServices[0]; return l ? `/${l.slug}` : c.pages.serviceArea.path; }
     case 'categories': { const x = c.collections.categories.find((i) => i.id === item); return x ? categoryPath(x.slug) : c.blog.indexPath; }
     case 'authors': { const x = c.collections.authors.find((i) => i.id === item); return x ? authorPath(x.id) : c.blog.indexPath; }
     case 'gallery': return c.pages.gallery.path;
@@ -323,6 +324,7 @@ function collectionHelp(k: CollectionKey) {
   return {
     services: 'Services appear in the footer and wherever sections list them.',
     serviceAreas: 'Each city gets its own page (/pressure-washing-<city>-ms) and appears in the service area lists.',
+    localServices: 'Pages for one service in one city (e.g. /gutter-cleaning-tupelo-ms). Photos, process and pricing come from the service’s own page; write local details here. Add these only for towns where you get enough work to say something specific.',
     testimonials: 'Reviews are chosen per section (e.g. Home › Testimonials).',
     gallery: 'Before & after photos shown on Our Work.',
     posts: 'Blog articles. New posts appear on the blog pages automatically.',
@@ -354,6 +356,23 @@ function newCollectionItem(k: CollectionKey, c: SiteContent): Record<string, unk
         ...base, id: uid('area'), slug, name: name.trim(), published: false,
         hero: { ...(base.hero as object), heading: `Pressure Washing in ${name.trim()}, MS` },
         seo: { title: `Pressure Washing in ${name.trim()}, MS | Garrett-Webb Solutions`, description: '', noindex: false },
+      };
+    }
+    case 'localServices': {
+      const base = c.collections.localServices[0];
+      if (!base) { window.alert('Add service pages first.'); return null; }
+      const city = window.prompt('City name (must already be a service area, e.g. Saltillo)');
+      if (!city?.trim()) return null;
+      const area = c.collections.serviceAreas.find((a) => a.name.toLowerCase() === city.trim().toLowerCase());
+      if (!area) { window.alert('Add that city under Service Areas first.'); return null; }
+      const page = c.pages[base.serviceKey];
+      const slug = `${(page?.path ?? '/service').slice(1)}-${area.slug}-ms`;
+      if (c.collections.localServices.some((l) => l.slug === slug)) { window.alert('That page already exists. Change the service after creating it.'); return null; }
+      const label = `${page?.title ?? 'Service'} in ${area.name}, ${area.state}`;
+      return {
+        ...structuredClone(base), id: uid('local'), slug, areaId: area.id, published: false, heading: label,
+        introHtml: `<p>Write what makes ${area.name} different here.</p>`, localHtml: '', faq: [],
+        seo: { title: `${label} | Garrett-Webb Solutions`, description: '', noindex: false },
       };
     }
     case 'posts': {

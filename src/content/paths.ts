@@ -5,6 +5,7 @@ import { pageEntries } from './schema';
 export const serviceAreaPath = (slug: string) => `/pressure-washing-${slug}-ms`;
 export const SERVICE_AREA_PATH_RE = /^pressure-washing-([a-z0-9-]+)-ms$/;
 export const postPath = (slug: string) => `/post/${slug}`;
+export const localServicePath = (slug: string) => `/${slug}`;
 export const categoryPath = (slug: string) => `/blog/category/${slug}`;
 export const authorPath = (id: string) => `/blog/author/${id}`;
 /** Tags keep their original spelling/case; spaces are percent-encoded as on the original site. */
@@ -27,7 +28,7 @@ export function allTags(content: SiteContent): string[] {
   return [...seen.values()];
 }
 
-export type SitePathEntry = { path: string; noindex: boolean; kind: 'page' | 'serviceArea' | 'post' | 'blogIndex' | 'category' | 'tag' | 'author' };
+export type SitePathEntry = { path: string; noindex: boolean; kind: 'page' | 'serviceArea' | 'localService' | 'post' | 'blogIndex' | 'category' | 'tag' | 'author' };
 
 export function listSitePathEntries(content: SiteContent): SitePathEntry[] {
   const out: SitePathEntry[] = [];
@@ -35,6 +36,7 @@ export function listSitePathEntries(content: SiteContent): SitePathEntry[] {
     out.push({ path: normalizePath(page.path), noindex: page.seo.noindex, kind: 'page' });
   }
   for (const a of content.collections.serviceAreas) if (a.published) out.push({ path: serviceAreaPath(a.slug), noindex: a.seo.noindex, kind: 'serviceArea' });
+  for (const l of content.collections.localServices) if (l.published) out.push({ path: localServicePath(l.slug), noindex: l.seo.noindex, kind: 'localService' });
   const posts = publishedPosts(content);
   for (const p of posts) out.push({ path: postPath(p.slug), noindex: p.seo.noindex, kind: 'post' });
   out.push({ path: normalizePath(content.blog.indexPath), noindex: content.blog.seo.noindex, kind: 'blogIndex' });

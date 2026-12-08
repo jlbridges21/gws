@@ -308,7 +308,7 @@ export type Chrome = z.infer<typeof ChromeSchema>;
 /** Pages every version has. */
 export const CORE_PAGE_KEYS = ['home', 'about', 'residential', 'commercial', 'gallery', 'contact', 'serviceArea', 'articles'] as const;
 /** Optional dedicated service pages (website 2.0). A version only has the ones it defines. */
-export const SERVICE_PAGE_KEYS = ['houseWashing', 'roofCleaning', 'concreteCleaning', 'deckFenceCleaning', 'gutterCleaning'] as const;
+export const SERVICE_PAGE_KEYS = ['houseWashing', 'roofCleaning', 'concreteCleaning', 'deckFenceCleaning', 'gutterCleaning', 'fleetWashing', 'parkingLotCleaning'] as const;
 export const PAGE_KEYS = [...CORE_PAGE_KEYS, ...SERVICE_PAGE_KEYS] as const;
 export const PageKeySchema = z.enum(PAGE_KEYS);
 export type PageKey = z.infer<typeof PageKeySchema>;
@@ -452,6 +452,27 @@ export type Category = z.infer<typeof CategorySchema>;
 export const AuthorSchema = z.object({ id: z.string(), name: z.string(), avatar: ImageSchema.optional(), seo: SeoSchema });
 export type Author = z.infer<typeof AuthorSchema>;
 
+/**
+ * A service in one city (e.g. "Gutter cleaning in Tupelo, MS" at /gutter-cleaning-tupelo-ms). The template
+ * combines the service page (photos, process, included work) with this item's local copy and FAQ.
+ */
+export const LocalServiceSchema = z.object({
+  id: z.string(),
+  /** Page lives at /<slug> (e.g. house-washing-tupelo-ms). */
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  serviceKey: z.enum(SERVICE_PAGE_KEYS),
+  areaId: z.string(),
+  published: z.boolean().default(true),
+  heading: z.string(),
+  subheading: z.string().default(''),
+  introHtml: z.string().default(''),
+  localHeading: z.string().default(''),
+  localHtml: z.string().default(''),
+  faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+  seo: SeoSchema,
+});
+export type LocalService = z.infer<typeof LocalServiceSchema>;
+
 export const CollectionsSchema = z.object({
   services: z.array(ServiceSchema),
   serviceAreas: z.array(ServiceAreaSchema),
@@ -460,6 +481,7 @@ export const CollectionsSchema = z.object({
   posts: z.array(PostSchema),
   categories: z.array(CategorySchema),
   authors: z.array(AuthorSchema),
+  localServices: z.array(LocalServiceSchema).default([]),
 });
 export type Collections = z.infer<typeof CollectionsSchema>;
 
@@ -538,6 +560,8 @@ export const SiteContentSchema = z.object({
     concreteCleaning: PageSchema.optional(),
     deckFenceCleaning: PageSchema.optional(),
     gutterCleaning: PageSchema.optional(),
+    fleetWashing: PageSchema.optional(),
+    parkingLotCleaning: PageSchema.optional(),
   }),
   collections: CollectionsSchema,
   blog: BlogSettingsSchema,

@@ -263,6 +263,8 @@ export const PAGE_REGISTRY: Record<PageKey, PageSpec> = {
   concreteCleaning: { key: 'concreteCleaning', label: 'Service: Driveway & Concrete Cleaning', path: '/driveway-concrete-cleaning', templateDriven: false },
   deckFenceCleaning: { key: 'deckFenceCleaning', label: 'Service: Deck & Fence Cleaning', path: '/deck-fence-cleaning', templateDriven: false },
   gutterCleaning: { key: 'gutterCleaning', label: 'Service: Gutter Cleaning', path: '/gutter-cleaning', templateDriven: false },
+  fleetWashing: { key: 'fleetWashing', label: 'Service: Fleet Washing', path: '/fleet-washing', templateDriven: false },
+  parkingLotCleaning: { key: 'parkingLotCleaning', label: 'Service: Parking Lot & Sidewalk Cleaning', path: '/parking-lot-sidewalk-cleaning', templateDriven: false },
 };
 
 /** Pages generated from collections (edited through the collection, not as sections). */
@@ -288,7 +290,7 @@ export const PAGE_FIELDS: FieldSpec[] = [
 // ---------------------------------------------------------------------------
 // Collections
 // ---------------------------------------------------------------------------
-export type CollectionKey = 'services' | 'serviceAreas' | 'testimonials' | 'gallery' | 'posts' | 'categories' | 'authors';
+export type CollectionKey = 'services' | 'serviceAreas' | 'localServices' | 'testimonials' | 'gallery' | 'posts' | 'categories' | 'authors';
 export type CollectionSpec = { key: CollectionKey; label: string; itemLabel: string; titleField: string; fields: FieldSpec[] };
 
 const seoFields = (prefix = 'seo'): FieldSpec[] => [
@@ -322,6 +324,20 @@ export const COLLECTION_REGISTRY: Record<CollectionKey, CollectionSpec> = {
         richtext('html', 'Text'), link('cta', 'Button'), richtext('noteHtml', 'Note under button'),
       ] },
       image('tileImage', 'Tile photo (Service Area page)'),
+      ...seoFields(),
+    ],
+  },
+  localServices: {
+    key: 'localServices', label: 'Services by City', itemLabel: 'Service in a city', titleField: 'heading',
+    fields: [
+      text('heading', 'Page heading', 120, 'e.g. Gutter cleaning in Tupelo, MS'),
+      text('slug', 'Web address', 80, 'The page lives at /<address>, e.g. gutter-cleaning-tupelo-ms. Changing it changes the URL — add a redirect.'),
+      { key: 'published', label: 'Published', kind: 'boolean' },
+      textarea('subheading', 'Banner text', 300),
+      richtext('introHtml', 'Introduction'),
+      text('localHeading', 'Local section heading', 120),
+      richtext('localHtml', 'Local section text'),
+      { key: 'faq', label: 'Local questions', kind: 'list', itemLabel: 'Question', itemFields: [text('q', 'Question', 200), textarea('a', 'Answer', 1000)] },
       ...seoFields(),
     ],
   },
@@ -460,5 +476,16 @@ export function validateForPublish(content: SiteContent): PublishIssue[] {
     if (seen.has(path)) add(`pages.${key}.path`, `${PAGE_REGISTRY[key].label} uses the same address as ${seen.get(path)}.`);
     seen.set(path, PAGE_REGISTRY[key].label);
   }
+  // Service-in-city pages need a real city and service page, and their own address.
+  const areaIdSet = new Set(content.collections.serviceAreas.map((a) => a.id));
+  content.collections.localServices.forEach((l, i) => {
+    const base = `collections.localServices.${i}`;
+    if (!areaIdSet.has(l.areaId)) add(`${base}.areaId`, `“${l.heading}” points to a city that no longer exists.`);
+    if (!content.pages[l.serviceKey]) add(`${base}.serviceKey`, `“${l.heading}” needs its service page.`);
+    if (blank(l.seo.title)) add(`${base}.seo.title`, `“${l.heading}”: a search title is required.`);
+    const path = normalizePath(`/${l.slug}`);
+    if (seen.has(path)) add(`${base}.slug`, `“${l.heading}” uses the same address as ${seen.get(path)}.`);
+    seen.set(path, l.heading);
+  });
   return issues;
 }
