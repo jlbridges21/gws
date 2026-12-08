@@ -305,7 +305,11 @@ export const ChromeSchema = z.object({
 });
 export type Chrome = z.infer<typeof ChromeSchema>;
 
-export const PAGE_KEYS = ['home', 'about', 'residential', 'commercial', 'gallery', 'contact', 'serviceArea', 'articles'] as const;
+/** Pages every version has. */
+export const CORE_PAGE_KEYS = ['home', 'about', 'residential', 'commercial', 'gallery', 'contact', 'serviceArea', 'articles'] as const;
+/** Optional dedicated service pages (website 2.0). A version only has the ones it defines. */
+export const SERVICE_PAGE_KEYS = ['houseWashing', 'roofCleaning', 'concreteCleaning', 'deckFenceCleaning', 'gutterCleaning'] as const;
+export const PAGE_KEYS = [...CORE_PAGE_KEYS, ...SERVICE_PAGE_KEYS] as const;
 export const PageKeySchema = z.enum(PAGE_KEYS);
 export type PageKey = z.infer<typeof PageKeySchema>;
 
@@ -529,6 +533,11 @@ export const SiteContentSchema = z.object({
     contact: PageSchema,
     serviceArea: PageSchema,
     articles: PageSchema,
+    houseWashing: PageSchema.optional(),
+    roofCleaning: PageSchema.optional(),
+    concreteCleaning: PageSchema.optional(),
+    deckFenceCleaning: PageSchema.optional(),
+    gutterCleaning: PageSchema.optional(),
   }),
   collections: CollectionsSchema,
   blog: BlogSettingsSchema,
@@ -578,4 +587,14 @@ export function safeParseContent(raw: unknown) {
   } catch (e) {
     return { success: false as const, error: e as Error };
   }
+}
+
+/** The pages this version actually has, in display order. */
+export function pageEntries(content: Pick<SiteContent, 'pages'>): [PageKey, Page][] {
+  const out: [PageKey, Page][] = [];
+  for (const key of PAGE_KEYS) {
+    const page = content.pages[key];
+    if (page) out.push([key, page]);
+  }
+  return out;
 }

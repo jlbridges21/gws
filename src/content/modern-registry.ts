@@ -19,6 +19,7 @@ const compareFields: FieldSpec[] = [
 export const MODERN_SECTION_SPECS: Record<ModernSectionType, SectionSpec> = {
   mHero: { type: 'mHero', name: 'Hero', description: 'Big opening banner with headline, buttons and a before/after slider.', fields: [
     { key: 'variant', label: 'Style', kind: 'select', options: [{ value: 'home', label: 'Home page (with slider)' }, { value: 'page', label: 'Inner page' }] },
+    { key: 'compact', label: 'Short banner (inner pages)', kind: 'boolean' },
     t('heading', 'Headline', 120), ta('subheading', 'Subheading', 300), img('background', 'Background photo'),
     link('primary', 'Main button'), link('secondary', 'Second button'),
     { key: 'compare', label: 'Before & after slider', kind: 'group', itemFields: compareFields.map((f) => (f.key === '' ? { ...f, key: '' } : f)) },
@@ -74,6 +75,6 @@ export const MODERN_SECTION_SPECS: Record<ModernSectionType, SectionSpec> = {
     { key: 'compares', label: 'Featured before & afters', kind: 'list', itemLabel: 'Photo', itemFields: compareFields },
     { key: 'itemIds', label: 'Gallery photos (empty = all)', kind: 'reference', collection: 'gallery', multiple: true },
   ] },
-  mPosts: { type: 'mPosts', name: 'Latest articles', description: 'Newest blog posts.', fields: [t('heading', 'Heading', 120), ta('intro', 'Intro', 300), { key: 'limit', label: 'Number of posts', kind: 'number' }, link('button', 'Button'), tone] },
+  mPosts: { type: 'mPosts', name: 'Articles', description: 'Newest blog posts, or the articles you pick.', fields: [t('heading', 'Heading', 120), ta('intro', 'Intro', 300), { key: 'limit', label: 'Number of posts', kind: 'number' }, lines('postSlugs', 'Show these articles instead of the newest (article web addresses, e.g. roof-cleaning-oxford-ms-black-streaks)', 'Article address'), link('button', 'Button'), tone] },
   mText: { type: 'mText', name: 'Text', description: 'Heading and text.', fields: [t('heading', 'Heading', 140), rt('body', 'Text'), tone] },
 };

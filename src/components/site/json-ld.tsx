@@ -22,7 +22,10 @@ export function LocalBusinessJsonLd({ content, siteUrl }: { content: SiteContent
   };
   if (sameAs.length) data.sameAs = sameAs;
   if (b.email) data.email = b.email;
-  if (b.publicAddress) data.address = b.publicAddress;
+  // Service-area business: no street address is published, but the home city is.
+  data.address = b.publicAddress || { '@type': 'PostalAddress', addressLocality: 'Tupelo', addressRegion: 'MS', addressCountry: 'US' };
+  const offers = content.collections.services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, ...(s.href ? { url: `${siteUrl}${s.href}` } : {}) } }));
+  if (offers.length) data.hasOfferCatalog = { '@type': 'OfferCatalog', name: 'Exterior cleaning services', itemListElement: offers };
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
 }

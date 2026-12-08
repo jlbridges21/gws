@@ -19,13 +19,14 @@ import { MediaPicker } from '@/components/cms/media-picker';
 import { PublishDialog } from '@/components/cms/publish-dialog';
 import { publishDraft } from '../versions/actions';
 import { cn } from '@/lib/utils';
+import { pageEntries } from '@/content/schema';
 
 type Entry = { key: string; group: string; label: string; path: string; get: (c: SiteContent) => Seo; set: (c: SiteContent, s: Seo) => void };
 
 function entries(c: SiteContent): Entry[] {
   const out: Entry[] = [];
-  for (const [k, p] of Object.entries(c.pages) as [keyof SiteContent['pages'], SiteContent['pages'][keyof SiteContent['pages']]][]) {
-    out.push({ key: `page:${k}`, group: 'Pages', label: p.title, path: p.path, get: (x) => x.pages[k].seo, set: (x, s) => { x.pages[k].seo = s; } });
+  for (const [k, p] of pageEntries(c)) {
+    out.push({ key: `page:${k}`, group: 'Pages', label: p.title, path: p.path, get: (x) => x.pages[k]!.seo, set: (x, s) => { x.pages[k]!.seo = s; } });
   }
   c.collections.serviceAreas.forEach((a) => out.push({ key: `area:${a.id}`, group: 'Service areas', label: `${a.name}, ${a.state}`, path: serviceAreaPath(a.slug), get: (x) => x.collections.serviceAreas.find((i) => i.id === a.id)!.seo, set: (x, s) => { x.collections.serviceAreas.find((i) => i.id === a.id)!.seo = s; } }));
   out.push({ key: 'blog:index', group: 'Blog', label: 'Blog home', path: c.blog.indexPath, get: (x) => x.blog.seo, set: (x, s) => { x.blog.seo = s; } });

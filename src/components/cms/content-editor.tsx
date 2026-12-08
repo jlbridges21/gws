@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowDown, ArrowUp, ExternalLink, Eye, EyeOff, Monitor, Plus
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import type { ImageRef, PageKey, SiteContent } from '@/content/schema';
-import { PAGE_KEYS } from '@/content/schema';
+import { PAGE_KEYS, pageEntries } from '@/content/schema';
 import { COLLECTION_REGISTRY, PAGE_FIELDS, PAGE_REGISTRY, SECTION_REGISTRY, type CollectionKey } from '@/content/registry';
 import { authorPath, categoryPath, postPath, serviceAreaPath } from '@/content/paths';
 import { useDraft, SaveStatus } from './use-draft';
@@ -40,8 +40,8 @@ function initialTarget(i: { page?: string; section?: string; collection?: string
 
 /** Which public path to show in the preview for the current target. */
 function previewPath(c: SiteContent, t: Target, lastPage: PageKey): string {
-  if (t.kind === 'page') return c.pages[t.page].path;
-  if (t.kind === 'global') return t.key === 'blog' ? c.blog.indexPath : c.pages[lastPage].path;
+  if (t.kind === 'page') return c.pages[t.page]?.path ?? '/';
+  if (t.kind === 'global') return t.key === 'blog' ? c.blog.indexPath : (c.pages[lastPage]?.path ?? '/');
   const item = t.item;
   switch (t.collection) {
     case 'serviceAreas': { const a = c.collections.serviceAreas.find((x) => x.id === item) ?? c.collections.serviceAreas[0]; return a ? serviceAreaPath(a.slug) : c.pages.serviceArea.path; }
@@ -166,7 +166,7 @@ function Navigator({ c, target, setTarget }: { c: SiteContent; target: Target; s
           else setTarget({ kind: 'global', key: v as 'business' | 'header' | 'footer' | 'blog' });
         }}>
         <optgroup label="Pages">
-          {PAGE_KEYS.map((k) => <option key={k} value={`page:${k}`}>{PAGE_REGISTRY[k].label || c.pages[k].title}</option>)}
+          {pageEntries(c).map(([k, p]) => <option key={k} value={`page:${k}`}>{PAGE_REGISTRY[k].label || p.title}</option>)}
         </optgroup>
         <optgroup label="Content used across pages">
           {COLLECTION_ORDER.map((k) => <option key={k} value={`collection:${k}`}>{COLLECTION_REGISTRY[k].label}</option>)}
@@ -186,7 +186,7 @@ type Update = (mutate: (draft: SiteContent) => void) => void;
 
 function Panel({ c, target, setTarget, update }: { c: SiteContent; target: Target; setTarget: (t: Target) => void; update: Update }) {
   if (target.kind === 'page') {
-    const page = c.pages[target.page];
+    const page = c.pages[target.page] ?? c.pages.home;
     const back = () => setTarget({ kind: 'page', page: target.page });
     if (target.settings) {
       return (
@@ -194,7 +194,7 @@ function Panel({ c, target, setTarget, update }: { c: SiteContent; target: Targe
           <BackLink onClick={back} label={`${PAGE_REGISTRY[target.page].label} sections`} />
           <h2 className="mb-1 text-base font-semibold">Page settings</h2>
           <p className="mb-4 text-xs text-slate-500">Address: {page.path} (page addresses are fixed to protect search rankings)</p>
-          <FieldsEditor fields={PAGE_FIELDS} get={(p) => getAt(page, p)} set={(p, v) => update((d) => setAt(d.pages[target.page] as unknown as Record<string, unknown>, p, v))} />
+          <FieldsEditor fields={PAGE_FIELDS} get={(p) => getAt(page, p)} set={(p, v) => update((d) => setAt(d.pages[target.page]! as unknown as Record<string, unknown>, p, v))} />
         </>
       );
     }
@@ -210,12 +210,12 @@ function Panel({ c, target, setTarget, update }: { c: SiteContent; target: Targe
               <h2 className="text-base font-semibold">{spec.name}</h2>
               <p className="text-xs text-slate-500">{spec.description}</p>
             </div>
-            <label className="flex shrink-0 items-center gap-2 text-xs text-slate-600">Shown<Switch checked={!s.hidden} onCheckedChange={(v) => update((d) => { d.pages[target.page].sections[idx].hidden = !v; })} /></label>
+            <label className="flex shrink-0 items-center gap-2 text-xs text-slate-600">Shown<Switch checked={!s.hidden} onCheckedChange={(v) => update((d) => { d.pages[target.page]!.sections[idx].hidden = !v; })} /></label>
           </div>
           {spec.fields.length === 0 ? <p className="text-sm text-slate-500">This section has nothing to edit — you can only show or hide it.</p> : (
             <FieldsEditor fields={spec.fields}
               get={(p) => getAt(s.data, p)}
-              set={(p, v) => update((d) => setAt(d.pages[target.page].sections[idx].data as unknown as Record<string, unknown>, p, v))} />
+              set={(p, v) => update((d) => setAt(d.pages[target.page]!.sections[idx].data as unknown as Record<string, unknown>, p, v))} />
           )}
         </>
       );
@@ -235,7 +235,7 @@ function Panel({ c, target, setTarget, update }: { c: SiteContent; target: Targe
                 <span className="block truncate text-xs text-slate-500">{sectionSummary(s.data) || `Section ${i + 1}`}</span>
               </button>
               <button type="button" title={s.hidden ? 'Show section' : 'Hide section'} aria-label={s.hidden ? 'Show section' : 'Hide section'} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-                onClick={() => update((d) => { d.pages[target.page].sections[i].hidden = !s.hidden; })}>{s.hidden ? <EyeOff className="size-4" /> : <Eye className="size-4" />}</button>
+                onClick={() => update((d) => { d.pages[target.page]!.sections[i].hidden = !s.hidden; })}>{s.hidden ? <EyeOff className="size-4" /> : <Eye className="size-4" />}</button>
             </li>
           ))}
         </ul>

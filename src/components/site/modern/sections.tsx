@@ -10,6 +10,8 @@ import { formatPostDate } from '@/lib/site/dates';
 import { CompareSlider } from './compare-slider';
 import { GalleryWall } from './gallery-wall';
 import { Icon, Stars } from './icons';
+import { optimizedImg } from './optimized';
+import { Rail } from './rail';
 
 type S<T extends ModernSection['type']> = Extract<ModernSection, { type: T }>;
 const telHref = (phone: string) => `tel:+1${phone.replace(/\D/g, '').slice(-10)}`;
@@ -39,7 +41,7 @@ export function MHero({ s, ctx, first }: { s: S<'mHero'>; ctx: RenderCtx; first:
   const H = first ? 'h1' : 'h2';
   if (d.variant === 'page') {
     return (
-      <section className="gm-hero gm-hero-page" data-section-id={s.id}>
+      <section className={`gm-hero gm-hero-page ${d.compact ? 'gm-hero-compact' : ''}`} data-section-id={s.id}>
         <SiteImage image={d.background} fill priority={first} sizes="100vw" className="gm-hero-bg" />
         <div className="gm-hero-shade" />
         <div className="gm-wrap gm-hero-page-inner gm-load">
@@ -100,7 +102,7 @@ export function MServices({ s, ctx }: { s: S<'mServices'>; ctx: RenderCtx }) {
                 <span className="gm-service-media">
                   {it.afterOnly
                     // eslint-disable-next-line @next/next/no-img-element
-                    ? <span className="gm-after"><img src={it.image.src} alt={it.image.alt} loading="lazy" decoding="async" /></span>
+                    ? <span className="gm-after"><img {...optimizedImg(it.image.src, { width: it.image.width, height: it.image.height, sizes: feature ? '(max-width: 900px) 200vw, 100vw' : '(max-width: 900px) 200vw, 66vw' })} alt={it.image.alt} loading="lazy" decoding="async" /></span>
                     : <SiteImage image={it.image} fill sizes={feature ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 900px) 100vw, 33vw'} />}
                 </span>
                 <span className="gm-service-body">
@@ -172,14 +174,14 @@ export function MBeforeAfter({ s, ctx }: { s: S<'mBeforeAfter'>; ctx: RenderCtx 
           <Btn ctx={ctx} link={d.button} variant="secondary" />
         </div>
       </div>
-      <div className="gm-rail" tabIndex={0} aria-label={`${d.heading} — scroll for more`}>
+      <Rail label={`${d.heading} — scroll for more`}>
         {d.items.map((it) => (
           <figure key={it.src} className="gm-rail-item">
             <CompareSlider image={it} showCaption={false} />
             {it.caption && <figcaption>{it.caption}</figcaption>}
           </figure>
         ))}
-      </div>
+      </Rail>
     </section>
   );
 }
@@ -195,7 +197,10 @@ export function MReviews({ s, ctx }: { s: S<'mReviews'>; ctx: RenderCtx }) {
       <div className="gm-wrap">
         <div className="gm-head-row">
           <Head heading={d.heading} intro={d.intro} />
-          <Btn ctx={ctx} link={d.button} variant="secondary" />
+          <div className="gm-head-actions">
+            <GoogleBadge ctx={ctx} />
+            <Btn ctx={ctx} link={d.button} variant="secondary" />
+          </div>
         </div>
         <div className="gm-reviews">
           <blockquote className={`gm-review gm-review-lead ${lead.quote.length > 420 ? 'gm-review-lead-long' : ''}`}>
@@ -216,6 +221,13 @@ export function MReviews({ s, ctx }: { s: S<'mReviews'>; ctx: RenderCtx }) {
       </div>
     </section>
   );
+}
+
+/** Rating badge linking to the Google reviews (numbers match the public Google profile). */
+export function GoogleBadge({ ctx }: { ctx: RenderCtx }) {
+  const href = ctx.content.business.socials.google;
+  const inner = (<><Stars size={16} /><span><strong>5.0 on Google</strong><small>100+ reviews</small></span></>);
+  return href ? <a href={href} target="_blank" rel="noopener noreferrer" className="gm-gbadge">{inner}</a> : <span className="gm-gbadge">{inner}</span>;
 }
 
 export function MAreas({ s, ctx }: { s: S<'mAreas'>; ctx: RenderCtx }) {
@@ -374,7 +386,10 @@ export function MGallery({ s, ctx }: { s: S<'mGallery'>; ctx: RenderCtx }) {
 
 export function MPosts({ s, ctx }: { s: S<'mPosts'>; ctx: RenderCtx }) {
   const d = s.data;
-  const posts = publishedPosts(ctx.content).slice(0, d.limit);
+  const all = publishedPosts(ctx.content);
+  const picked = d.postSlugs.map((slug) => all.find((p) => p.slug === slug)).filter((p): p is NonNullable<typeof p> => !!p);
+  const posts = (picked.length ? picked : all).slice(0, d.limit);
+  if (!posts.length) return null;
   return (
     <section className={`gm-section ${toneClass(d.tone)}`} data-section-id={s.id}>
       <div className="gm-wrap">

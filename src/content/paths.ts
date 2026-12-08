@@ -1,5 +1,5 @@
 import type { Post, SiteContent } from './schema';
-import { PAGE_KEYS } from './schema';
+import { pageEntries } from './schema';
 
 /** URL helpers shared by routes, sitemap, navigation and the CMS. All paths have no trailing slash. */
 export const serviceAreaPath = (slug: string) => `/pressure-washing-${slug}-ms`;
@@ -31,8 +31,7 @@ export type SitePathEntry = { path: string; noindex: boolean; kind: 'page' | 'se
 
 export function listSitePathEntries(content: SiteContent): SitePathEntry[] {
   const out: SitePathEntry[] = [];
-  for (const key of PAGE_KEYS) {
-    const page = content.pages[key];
+  for (const [, page] of pageEntries(content)) {
     out.push({ path: normalizePath(page.path), noindex: page.seo.noindex, kind: 'page' });
   }
   for (const a of content.collections.serviceAreas) if (a.published) out.push({ path: serviceAreaPath(a.slug), noindex: a.seo.noindex, kind: 'serviceArea' });

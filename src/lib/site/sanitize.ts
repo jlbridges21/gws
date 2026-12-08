@@ -59,6 +59,8 @@ const POST: sanitizeHtml.IOptions = {
     '*': ['style', 'data-indent'],
     a: ['href', 'target', 'rel', 'style'],
     img: ['src', 'alt', 'width', 'height', 'style', 'loading'],
+    // Section anchors for the article table of contents.
+    h2: ['id', 'style', 'data-indent'],
   },
   allowedStyles: { '*': allowedStyles },
   allowedClasses: { h2: ['gws-post-h1'] },

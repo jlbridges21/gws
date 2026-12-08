@@ -146,21 +146,13 @@ export async function importOriginalWebsite(): Promise<ActionResult> {
 export async function createRedesignDraft(): Promise<ActionResult<{ id: string }>> {
   const member = await assertMember();
   const supabase = await createClient();
-  const { buildRedesign, REDESIGN_DRAFT_NAME } = await import('@/content/redesign/build');
+  const { REDESIGN_DRAFT_NAME } = await import('@/content/redesign/build');
   const { data: existing } = await supabase.from('website_versions').select('id').eq('name', REDESIGN_DRAFT_NAME).eq('kind', 'draft').neq('status', 'archived').limit(1).maybeSingle();
   if (existing) return ok({ id: existing.id }, 'The modern redesign draft already exists.');
 
-  const { data: state } = await supabase.from('site_state').select('active_version_id').eq('id', 1).single();
-  const sourceId = state?.active_version_id ?? null;
-  let base: unknown;
-  if (sourceId) {
-    const { data: src } = await supabase.from('website_versions').select('content').eq('id', sourceId).single();
-    base = src?.content;
-  }
-  if (!base) base = (await import('@/content/seed')).seedContent;
-  const content = parseContent(JSON.parse(JSON.stringify(buildRedesign(parseContent(base)))));
-  const errors = validateForPublish(content).filter((i) => i.severity === 'error');
-  if (errors.length) return fail('The redesign could not be built from the current website content.');
+  const built = await buildRedesignFromLive(supabase);
+  if (!built.ok) return fail(built.error);
+  const { content, sourceId } = built;
 
   const { data, error } = await supabase
     .from('website_versions')
@@ -171,4 +163,45 @@ export async function createRedesignDraft(): Promise<ActionResult<{ id: string }
   await logActivity(supabase, { type: 'website.draft_created', summary: `Created draft "${REDESIGN_DRAFT_NAME}" (not published)`, entityType: 'website_version', entityId: data.id, actorId: member.id, details: { sourceVersionId: sourceId } });
   revalidatePath('/admin/sites', 'layout');
   return ok({ id: data.id }, 'Modern redesign added as a draft');
+}
+
+type Db = Awaited<ReturnType<typeof createClient>>;
+
+/** Website 2.0 built from the live website's content (business info, reviews, photos, cities, posts). */
+async function buildRedesignFromLive(supabase: Db): Promise<{ ok: true; content: ReturnType<typeof parseContent>; sourceId: string | null } | { ok: false; error: string }> {
+  const { buildRedesign } = await import('@/content/redesign/build');
+  const { data: state } = await supabase.from('site_state').select('active_version_id').eq('id', 1).single();
+  const sourceId = state?.active_version_id ?? null;
+  let base: unknown;
+  if (sourceId) {
+    const { data: src } = await supabase.from('website_versions').select('content').eq('id', sourceId).single();
+    base = src?.content;
+  }
+  if (!base) base = (await import('@/content/seed')).seedContent;
+  // If the live site is already the redesign, keep it as the base content as-is.
+  const parsedBase = parseContent(base);
+  const content = parseContent(JSON.parse(JSON.stringify(parsedBase.theme === 'modern' ? parsedBase : buildRedesign(parsedBase))));
+  const errors = validateForPublish(content).filter((i) => i.severity === 'error');
+  if (errors.length) return { ok: false, error: 'The redesign could not be built from the current website content.' };
+  return { ok: true, content, sourceId };
+}
+
+/**
+ * Replaces an unpublished redesign draft with the latest version of the redesign (new pages,
+ * SEO and design fixes). Edits made to that draft are replaced — the UI confirms first.
+ */
+export async function updateRedesignDraft(id: string): Promise<ActionResult> {
+  const member = await assertMember();
+  const supabase = await createClient();
+  const { REDESIGN_DRAFT_NAME } = await import('@/content/redesign/build');
+  const { data: row, error: readError } = await supabase.from('website_versions').select('id, name, kind, status, revision').eq('id', id).maybeSingle();
+  if (readError || !row) return fail('That draft could not be found.');
+  if (row.kind !== 'draft' || row.status !== 'draft' || row.name !== REDESIGN_DRAFT_NAME) return fail('Only the unpublished modern redesign draft can be updated this way.');
+  const built = await buildRedesignFromLive(supabase);
+  if (!built.ok) return fail(built.error);
+  const { error } = await supabase.rpc('save_draft', { p_version_id: id, p_content: built.content as unknown as Json, p_schema_version: CONTENT_SCHEMA_VERSION, p_expected_revision: row.revision });
+  if (error) return fail(friendlyDbError(error));
+  await logActivity(supabase, { type: 'website.draft_updated', summary: `Updated draft "${REDESIGN_DRAFT_NAME}" to the latest redesign (not published)`, entityType: 'website_version', entityId: id, actorId: member.id });
+  revalidatePath('/admin/sites', 'layout');
+  return ok(undefined, 'Redesign draft updated');
 }

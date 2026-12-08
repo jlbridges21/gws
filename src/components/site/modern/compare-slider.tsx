@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import type { CompareImage } from '@/content/modern';
+import { optimizedImg } from './optimized';
 
 /**
  * Before/after slider built from ONE photo containing both shots (side by side or stacked).
@@ -18,7 +19,8 @@ export function CompareSlider({ image, sweep = false, priority = false, classNam
   const ht = image.height ?? 1000;
   // Frames use a consistent crop (cover) so mixed photo sizes line up; the seam always stays centred.
   const ratio = aspect ?? (h ? '4 / 5' : '3 / 2');
-  void w; void ht;
+  // Each layer is twice the frame's size, so ask for a correspondingly wide image.
+  const pic = optimizedImg(image.src, { width: w, height: ht, sizes: h ? '(max-width: 700px) 180vw, 1100px' : '(max-width: 700px) 92vw, 640px' });
 
   useEffect(() => {
     if (!sweep || touched) return;
@@ -62,10 +64,10 @@ export function CompareSlider({ image, sweep = false, priority = false, classNam
   return (
     <div ref={root} className={`gm-compare ${h ? '' : 'gm-compare-v'} ${className}`} style={{ aspectRatio: ratio }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image.src} alt="" aria-hidden className="gm-compare-img" style={layer(before as 0 | 1)} loading={priority ? 'eager' : 'lazy'} decoding="async" draggable={false} />
+      <img {...pic} alt="" aria-hidden className="gm-compare-img" style={layer(before as 0 | 1)} loading={priority ? 'eager' : 'lazy'} decoding="async" draggable={false} />
       <div className="gm-compare-after" style={{ clipPath: clip }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image.src} alt="" aria-hidden className="gm-compare-img" style={layer((1 - before) as 0 | 1)} loading={priority ? 'eager' : 'lazy'} decoding="async" draggable={false} />
+        <img {...pic} alt="" aria-hidden className="gm-compare-img" style={layer((1 - before) as 0 | 1)} loading={priority ? 'eager' : 'lazy'} decoding="async" draggable={false} />
       </div>
       <span className="gm-compare-tag gm-compare-tag-before" style={{ opacity: pos > 12 ? 1 : 0 }}>Before</span>
       <span className="gm-compare-tag gm-compare-tag-after" style={{ opacity: pos < 88 ? 1 : 0 }}>After</span>

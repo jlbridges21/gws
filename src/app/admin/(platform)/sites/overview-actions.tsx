@@ -7,7 +7,8 @@ import { Plus, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { createDraft, createRedesignDraft, importOriginalWebsite } from './versions/actions';
+import { createDraft, createRedesignDraft, importOriginalWebsite, updateRedesignDraft } from './versions/actions';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 
 export function CreateDraftButton({ variant = 'ghost' }: { variant?: 'ghost' | 'default' | 'outline' }) {
   const router = useRouter();
@@ -56,5 +57,28 @@ export function AddRedesignDraftButton() {
       const r = await createRedesignDraft();
       if (r.ok) { toast.success(r.message ?? 'Modern redesign added as a draft'); router.refresh(); } else toast.error(r.error);
     })}><Sparkles /> {busy ? 'Building the redesign…' : 'Add the modern redesign draft'}</Button>
+  );
+}
+
+export function UpdateRedesignDraftButton({ id }: { id: string }) {
+  const router = useRouter();
+  const [busy, start] = useTransition();
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger render={<Button disabled={busy}><Sparkles /> {busy ? 'Updating…' : 'Update the draft'}</Button>} />
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Update the redesign draft?</AlertDialogTitle>
+          <AlertDialogDescription>The draft is rebuilt with the latest redesign: new service pages, search improvements and design fixes. Any edits you made to this draft are replaced. The live website doesn’t change.</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction onClick={() => start(async () => {
+            const r = await updateRedesignDraft(id);
+            if (r.ok) { toast.success(r.message ?? 'Redesign draft updated'); router.refresh(); } else toast.error(r.error);
+          })}>Update draft</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

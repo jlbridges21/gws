@@ -1,5 +1,5 @@
 import type { Author, Category, Page, PageKey, Post, ServiceArea, SiteContent } from '@/content/schema';
-import { PAGE_KEYS } from '@/content/schema';
+import { pageEntries } from '@/content/schema';
 import { allTags, normalizePath, publishedPosts, SERVICE_AREA_PATH_RE } from '@/content/paths';
 
 export type Resolved =
@@ -25,8 +25,7 @@ export function resolvePath(content: SiteContent, rawPath: string): Resolved | n
   const path = normalizePath(rawPath);
   if (path === '/home') return { kind: 'redirect', to: '/' };
 
-  for (const key of PAGE_KEYS) {
-    const page = content.pages[key];
+  for (const [key, page] of pageEntries(content)) {
     if (normalizePath(page.path) === path) return { kind: 'page', key, page, path };
   }
 

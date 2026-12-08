@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from './icons';
+import { optimizedImg } from './optimized';
 
 type Item = { id: string; src: string; alt: string; width?: number; height?: number; caption?: string };
 
@@ -24,7 +25,7 @@ export function GalleryWall({ items }: { items: Item[] }) {
           <li key={it.id}>
             <button type="button" onClick={() => setIndex(i)} aria-label={`Open photo: ${it.alt}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={it.src} alt={it.alt} width={it.width} height={it.height} loading="lazy" decoding="async" />
+              <img {...optimizedImg(it.src, { width: it.width, height: it.height, sizes: '(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 360px' })} alt={it.alt} width={it.width} height={it.height} loading="lazy" decoding="async" />
             </button>
           </li>
         ))}
@@ -33,7 +34,7 @@ export function GalleryWall({ items }: { items: Item[] }) {
         {cur && (
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={cur.src} alt={cur.alt} />
+            <img {...optimizedImg(cur.src, { width: cur.width, height: cur.height, sizes: '92vw' })} alt={cur.alt} />
             <figcaption>{cur.caption || cur.alt} <span>{(index ?? 0) + 1} / {items.length}</span></figcaption>
           </figure>
         )}

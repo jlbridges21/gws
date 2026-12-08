@@ -1,5 +1,7 @@
 import type { ImageRef, Page, Post, Section, SiteContent } from '../schema';
-import type { CompareImage } from '../modern';
+import { pageEntries } from '../schema';
+import { servicePages, SERVICE_PAGE_PATHS } from './service-pages';
+import { C, IMG, PHONE, QUOTE, TRUST, cta, faq, g, img, process, resetIds, sec } from './kit';
 import postsA from './posts/batch-a.json';
 import postsB from './posts/batch-b.json';
 import postsC from './posts/batch-c.json';
@@ -10,76 +12,6 @@ import postsC from './posts/batch-c.json';
  * page structure and copy; adds 25 local SEO articles. Pure function (tested).
  */
 
-const g = (id: string, w: number, h: number, alt: string): ImageRef => ({ src: `/site-assets/gallery/project-${id}.jpg`, alt, width: w, height: h });
-const cmp = (id: string, w: number, h: number, alt: string, caption?: string, split: 'h' | 'v' = 'h'): CompareImage => ({ ...g(id, w, h, alt), split, beforeFirst: true, caption });
-const img = (src: string, w: number, h: number, alt: string): ImageRef => ({ src, alt, width: w, height: h });
-
-const PHONE = { label: 'Call 662.584.6019', href: 'tel:+16625846019' };
-const QUOTE = { label: 'Get a free quote', href: '/contact-us' };
-
-const IMG = {
-  team: img('/site-assets/heroes/home-team-photo.jpg', 1400, 648, 'The Garrett-Webb Solutions team with family in front of the company banner'),
-  about: img('/site-assets/heroes/about-us.jpg', 1400, 533, 'Garrett-Webb Solutions crew at work'),
-  residential: img('/site-assets/heroes/residential-house-washing.jpg', 1050, 1400, 'House washing in progress on a Tupelo home'),
-  commercial: img('/site-assets/heroes/commercial-ace-hardware-storefront.jpg', 1050, 1400, 'Clean commercial storefront after pressure washing'),
-  contact: img('/site-assets/heroes/contact-us-background.jpg', 1600, 1200, 'Freshly cleaned home exterior'),
-  lift: img('/site-assets/heroes/roof-washing-lift.jpg', 1400, 1050, 'Crew soft washing a church steeple from a lift'),
-  truck: img('/site-assets/heroes/service-area-truck-trailer.jpg', 1050, 1400, 'Garrett-Webb Solutions truck and wash trailer'),
-  church: img('/site-assets/commercial/church-campus.webp', 1512, 666, 'Church campus after commercial pressure washing'),
-  will: img('/site-assets/about/will-webb.jpg', 1050, 1400, 'Will Webb, co-owner of Garrett-Webb Solutions'),
-  holt: img('/site-assets/about/holt-garrett.jpg', 1050, 1400, 'Holt Garrett, co-owner of Garrett-Webb Solutions'),
-};
-
-const C = {
-  walkway: cmp('86740c', 1400, 1279, 'Red brick walkway before and after pressure washing', 'Brick walkway'),
-  dock: cmp('abab2a', 1400, 1338, 'Wooden dock deck before and after cleaning', 'Dock deck restored'),
-  siding: cmp('372953', 1400, 1303, 'Vinyl siding before and after a soft wash', 'Siding soft wash'),
-  roof: cmp('954008', 1400, 1275, 'Shingle roof before and after algae removal', 'Roof algae removed'),
-  driveway: cmp('17fd87', 1400, 1093, 'Concrete driveway before and after cleaning', 'Driveway cleaning'),
-  flagstone: cmp('d1a762', 1400, 1101, 'Flagstone patio before and after cleaning', 'Flagstone patio'),
-  facade: cmp('7ec311', 1400, 1173, 'Building facade before and after washing', 'Building facade'),
-  pool: cmp('5c92e7', 1400, 800, 'Brick pool deck before and after cleaning', 'Pool deck'),
-  steeple: cmp('c641cc', 1400, 1056, 'Church steeple before and after soft washing', 'Church steeple'),
-  brickWalk: cmp('0b8d87', 1400, 1324, 'Herringbone brick walkway before and after', 'Brick path'),
-  concrete: cmp('a85027', 1400, 972, 'Stained concrete before and after pressure washing', 'Concrete pad'),
-  house: cmp('d477e5', 1400, 1303, 'House siding before and after washing', 'House wash'),
-  fence: cmp('3a026a', 1400, 792, 'Vinyl fence before and after cleaning', 'Vinyl fence'),
-  entrance: cmp('60bade', 1400, 995, 'Commercial entrance and sidewalk before and after', 'Commercial entrance'),
-  stairs: cmp('ada292', 1400, 1256, 'Exterior stairs before and after cleaning', 'Exterior stairs'),
-  chimney: cmp('d7b858', 1400, 1324, 'Stone chimney before and after cleaning', 'Stone chimney'),
-};
-
-let n = 0;
-const sid = (p: string) => `${p}-${++n}`;
-const sec = <T extends Section['type']>(prefix: string, type: T, data: Extract<Section, { type: T }>['data']): Section =>
-  ({ id: sid(prefix), type, hidden: false, data } as unknown as Section);
-
-const TRUST = ['Locally owned in Tupelo', 'Fully insured', 'Free, no-pressure quotes', 'We make it right — guaranteed'];
-
-function faq(prefix: string, heading: string, items: { q: string; a: string }[], tone: 'white' | 'mist' = 'white') {
-  return sec(prefix, 'mFaq', { heading, intro: 'Straight answers to what people ask us most.', items, tone });
-}
-function cta(prefix: string, heading = 'Get your free quote today', formKey = 'quick_quote', image?: ImageRef) {
-  return sec(prefix, 'mCta', {
-    heading,
-    text: 'Tell us what needs cleaning and someone from our team will be in touch as soon as possible to talk through your project and get you a quote.',
-    points: ['No pressure, no obligation', 'Honest, upfront pricing', 'Results we stand behind'],
-    formKey,
-    image,
-  });
-}
-const process = (prefix: string, tone: 'navy' | 'white' | 'mist' = 'navy') =>
-  sec(prefix, 'mProcess', {
-    heading: 'Getting started takes two minutes',
-    intro: 'A simple, no-hassle process from the first message to the final rinse.',
-    steps: [
-      { title: 'Request your free quote', text: 'Fill out the quick form or give us a call. Add a few photos and we can often give you a ballpark on the first call.' },
-      { title: 'We confirm and schedule', text: 'We reach out to confirm the details, come take a look if needed, and book a time that works around your schedule.' },
-      { title: 'We clean. You enjoy.', text: 'Our crew shows up when we say we will, protects your landscaping, and leaves your property looking brand new.' },
-    ],
-    button: QUOTE,
-    tone,
-  });
 
 const HOME_FAQ = [
   { q: 'How much does pressure washing cost?', a: 'Every property is different, so pricing depends on the size of the area, the surface, how much buildup there is and how easy it is to reach. Quotes are always free — send a few photos through the form or call 662.584.6019 and we’ll give you an honest number with no hidden fees.' },
@@ -133,11 +65,11 @@ function homePage(prev: Page, c: SiteContent): Page {
         intro: 'Gentle soft washing for siding and roofs. Real pressure where it belongs. Every surface gets the method that cleans it safely.',
         tone: 'white',
         items: [
-          { id: 'house', title: 'House washing', text: 'Safely remove dirt, algae, mildew and red clay from siding and brick to restore your home’s curb appeal.', image: g('372953', 1400, 1303, 'House siding before and after washing'), href: '/residential', afterOnly: true },
-          { id: 'roof', title: 'Roof washing', text: 'Soft wash those black streaks and moss away to protect your roof.', image: g('954008', 1400, 1275, 'Roof before and after soft washing'), href: '/residential', afterOnly: true },
-          { id: 'concrete', title: 'Driveway & concrete', text: 'Lift oil spots, mildew and built-up grime from driveways, sidewalks and patios.', image: g('17fd87', 1400, 1093, 'Driveway before and after pressure washing'), href: '/residential', afterOnly: true },
+          { id: 'house', title: 'House washing', text: 'Safely remove dirt, algae, mildew and red clay from siding and brick to restore your home’s curb appeal.', image: IMG.residential, href: '/house-washing' },
+          { id: 'roof', title: 'Roof washing', text: 'Soft wash those black streaks and moss away to protect your roof.', image: g('954008', 1400, 1275, 'Roof before and after soft washing'), href: '/roof-cleaning', afterOnly: true },
+          { id: 'concrete', title: 'Driveway & concrete', text: 'Lift oil spots, mildew and built-up grime from driveways, sidewalks and patios.', image: g('17fd87', 1400, 1093, 'Driveway before and after pressure washing'), href: '/driveway-concrete-cleaning', afterOnly: true },
           { id: 'commercial', title: 'Commercial', text: 'Storefronts, parking lots, churches, schools and fleets — on your schedule.', image: g('60bade', 1400, 995, 'Commercial entrance cleaned'), href: '/commercial-services', afterOnly: true },
-          { id: 'deck', title: 'Decks & fences', text: 'Bring weathered wood and vinyl back to life without damaging it.', image: g('abab2a', 1400, 1338, 'Wood dock deck restored'), href: '/residential', afterOnly: true },
+          { id: 'deck', title: 'Decks & fences', text: 'Bring weathered wood and vinyl back to life without damaging it.', image: g('abab2a', 1400, 1338, 'Wood dock deck restored'), href: '/deck-fence-cleaning', afterOnly: true },
         ],
         button: { label: 'All services', href: '/residential' },
       }),
@@ -165,7 +97,7 @@ function homePage(prev: Page, c: SiteContent): Page {
         button: c.business.socials.google ? { label: 'Read our Google reviews', href: c.business.socials.google } : undefined,
         tone: 'white',
       }),
-      sec('home-features', 'mFeatures', {
+      hide(sec('home-features', 'mFeatures', {
         heading: 'Why Tupelo chooses Garrett-Webb',
         tone: 'mist',
         items: [
@@ -176,7 +108,7 @@ function homePage(prev: Page, c: SiteContent): Page {
           { title: 'Fully insured', text: 'Every job is handled by our trained, insured crew with commercial-grade equipment.', icon: 'shield' },
           { title: '5-star service', text: 'Our reputation is our résumé — read what customers say on Google.', icon: 'star' },
         ],
-      }),
+      })),
       sec('home-areas', 'mAreas', {
         heading: 'Proudly serving Tupelo, Oxford and Northeast Mississippi',
         intro: 'Based in Tupelo with crews across Lee, Lafayette and the surrounding counties.',
@@ -187,15 +119,20 @@ function homePage(prev: Page, c: SiteContent): Page {
       }),
       faq('home-faq', 'Questions, answered', HOME_FAQ, 'mist'),
       sec('home-posts', 'mPosts', { heading: 'Tips from the pros', intro: 'Practical advice for keeping your property clean in Mississippi’s climate.', limit: 3, button: { label: 'Read all articles', href: '/blog' }, tone: 'white' }),
-      cta('home-cta', 'Get your free quote today', 'quick_quote', g('d1a762', 1400, 1101, 'Flagstone patio after cleaning')),
+      cta('home-cta', 'Get your free quote today', 'quick_quote', IMG.contact),
     ],
   };
 }
 
-function mapUrl(c: SiteContent): string | undefined {
+let MAP_URL: string | undefined;
+function findMapUrl(c: SiteContent): string | undefined {
   for (const s of c.pages.home.sections) if (s.type === 'introAreaCard') return s.data.card.mapEmbedUrl || undefined;
+  for (const s of c.pages.home.sections) if (s.type === 'mAreas' && s.data.mapEmbedUrl) return s.data.mapEmbedUrl;
   return undefined;
 }
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const mapUrl = (_c: SiteContent) => MAP_URL;
+const hide = (s: Section): Section => ({ ...s, hidden: true });
 
 function aboutPage(prev: Page): Page {
   return {
@@ -264,12 +201,12 @@ function residentialPage(prev: Page): Page {
         intro: 'One call takes care of the whole exterior.',
         tone: 'mist',
         items: [
-          { id: 'house', title: 'House washing', text: 'Remove years of grime, mildew and buildup from siding and brick.', image: g('d477e5', 1400, 1303, 'House siding cleaned'), afterOnly: true },
-          { id: 'driveways', title: 'Driveways & walkways', text: 'Blast away dirt, oil and stains for a clean entrance.', image: g('86740c', 1400, 1279, 'Brick walkway cleaned'), afterOnly: true },
-          { id: 'roofs', title: 'Roofs', text: 'Soft wash away black streaks and protect your shingles.', image: g('954008', 1400, 1275, 'Roof cleaned'), afterOnly: true },
-          { id: 'patios', title: 'Patios & decks', text: 'Refresh outdoor spaces for relaxing and entertaining.', image: g('d1a762', 1400, 1101, 'Flagstone patio cleaned'), afterOnly: true },
-          { id: 'fences', title: 'Fences', text: 'Clean and restore wood and vinyl fences.', image: g('3a026a', 1400, 792, 'Vinyl fence cleaned'), afterOnly: true },
-          { id: 'gutters', title: 'Gutters', text: 'Unclog and clean for better drainage and protection.', image: g('953efe', 1400, 1254, 'Garage and gutters cleaned'), afterOnly: true },
+          { id: 'house', title: 'House washing', text: 'Remove years of grime, mildew and buildup from siding and brick.', image: g('d477e5', 1400, 1303, 'House siding cleaned'), href: '/house-washing', afterOnly: true },
+          { id: 'driveways', title: 'Driveways & walkways', text: 'Blast away dirt, oil and stains for a clean entrance.', image: g('86740c', 1400, 1279, 'Brick walkway cleaned'), href: '/driveway-concrete-cleaning', afterOnly: true },
+          { id: 'roofs', title: 'Roofs', text: 'Soft wash away black streaks and protect your shingles.', image: g('954008', 1400, 1275, 'Roof cleaned'), href: '/roof-cleaning', afterOnly: true },
+          { id: 'patios', title: 'Patios & decks', text: 'Refresh outdoor spaces for relaxing and entertaining.', image: g('d1a762', 1400, 1101, 'Flagstone patio cleaned'), href: '/driveway-concrete-cleaning', afterOnly: true },
+          { id: 'fences', title: 'Fences', text: 'Clean and restore wood and vinyl fences.', image: g('3a026a', 1400, 792, 'Vinyl fence cleaned'), href: '/deck-fence-cleaning', afterOnly: true },
+          { id: 'gutters', title: 'Gutters', text: 'Unclog and clean for better drainage and protection.', image: g('953efe', 1400, 1254, 'Garage and gutters cleaned'), href: '/gutter-cleaning' },
         ],
       }),
       sec('res-matters', 'mSplit', {
@@ -368,7 +305,7 @@ function contactPage(prev: Page, c: SiteContent): Page {
     ...prev,
     seo: { ...prev.seo, title: 'Free Pressure Washing Quote | Tupelo & Oxford, MS', description: 'Get a fast, free pressure washing quote in Tupelo, Oxford and Northeast Mississippi. Add photos for a same-day ballpark, or call 662.584.6019.' },
     sections: [
-      sec('con-hero', 'mHero', { variant: 'page', heading: 'Get a fast, free quote', subheading: 'Top-rated pressure washing in Northeast Mississippi. Add a few photos and we can often give you a ballpark on the first call.', background: IMG.contact, primary: { label: 'Start your quote', href: '#quote' }, secondary: PHONE, trust: [] }),
+      sec('con-hero', 'mHero', { variant: 'page', compact: true, heading: 'Get a fast, free quote', subheading: 'Top-rated pressure washing in Northeast Mississippi. Add a few photos and we can often give you a ballpark on the first call.', background: IMG.contact, primary: { label: 'Start your quote', href: '#quote' }, secondary: PHONE, trust: [] }),
       sec('con-form', 'mCta', {
         heading: 'Tell us about your project',
         text: 'Fill out the form and a member of our team will reach out as soon as possible to confirm your details and answer any questions.',
@@ -405,7 +342,7 @@ function serviceAreaPage(prev: Page, c: SiteContent): Page {
 function articlesPage(prev: Page): Page {
   return {
     ...prev,
-    seo: { ...prev.seo, title: 'Pressure Washing Tips & Guides | Garrett-Webb Solutions', description: 'Expert pressure washing, house washing and roof cleaning advice for homeowners and businesses in Tupelo, Oxford and Northeast Mississippi.' },
+    seo: { ...prev.seo, canonical: '/blog', title: 'Pressure Washing Tips & Guides | Garrett-Webb Solutions', description: 'Expert pressure washing, house washing and roof cleaning advice for homeowners and businesses in Tupelo, Oxford and Northeast Mississippi.' },
     sections: [
       sec('art-hero', 'mHero', { variant: 'page', heading: 'Pressure washing tips & guides', subheading: 'Honest, practical advice for keeping homes and businesses in Tupelo, Oxford and Northeast Mississippi clean and protected.', background: IMG.about, trust: [] }),
       sec('art-posts', 'mPosts', { heading: 'Latest articles', limit: 12, button: { label: 'Browse all articles', href: '/blog' }, tone: 'white' }),
@@ -438,13 +375,13 @@ export function redesignPosts(): Post[] {
 export const REDESIGN_DRAFT_NAME = 'Website 2.0 — modern redesign';
 
 export function buildRedesign(live: SiteContent): SiteContent {
-  n = 0;
+  resetIds();
   const c = structuredClone(live);
   c.theme = 'modern';
+  MAP_URL = findMapUrl(c);
 
-  // Services get real links so the footer and menus can point at them.
-  const res = '/residential';
-  c.collections.services = c.collections.services.map((s) => ({ ...s, href: s.href ?? (/(commercial)/i.test(s.name) ? '/commercial-services' : res) }));
+  // Services link to their dedicated pages (house washing, roof cleaning …) for menus, footer and SEO.
+  c.collections.services = c.collections.services.map((s) => ({ ...s, href: serviceHref(s.name) }));
 
   // Blog: new categories + 25 new local articles (originals kept).
   const cats = c.collections.categories;
@@ -467,12 +404,35 @@ export function buildRedesign(live: SiteContent): SiteContent {
   const fulton = c.collections.serviceAreas.find((a) => a.slug === 'fulton');
   if (fulton) fulton.seo = { ...fulton.seo, title: 'Pressure Washing in Fulton, MS | Garrett-Webb Solutions', description: 'House washing, roof cleaning, concrete and commercial pressure washing in Fulton, MS. Locally owned, fully insured, free quotes — call 662.584.6019.' };
 
-  // Navigation: friendlier labels; services menu lists the main offerings.
+  // City pages: one H1 (the template's), no client-logo images or duplicate in-text quote boxes,
+  // and consistent review counts.
+  for (const a of c.collections.serviceAreas) {
+    a.intro = { ...a.intro, html: a.intro.html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*/i, '') };
+    if (a.intro.image && /\/clients\//.test(a.intro.image.src)) a.intro = { ...a.intro, image: undefined };
+    a.blocks = a.blocks
+      .filter((b) => !/request your free[^<]*quote/i.test(b.html))
+      .map((b) => ({ ...b, html: b.html.replace(/<img[^>]*\/clients\/[^>]*>/gi, '').replace(/over 40\+ 5-star Google reviews/gi, 'over 100 five-star Google reviews').replace(/40\+ 5-star Google reviews/gi, '100+ five-star Google reviews') }));
+  }
+
+  // Shorter contact form: city is enough to quote; the full address can be collected later.
+  const fq = c.forms.free_quote;
+  if (fq) {
+    fq.fields = fq.fields
+      .filter((f) => !['country', 'state', 'postal_code'].includes(f.id))
+      .map((f) => (f.id === 'address' ? { ...f, label: 'Property address (optional)', required: false } : f));
+  }
+
+  // Navigation: friendlier labels; the services menu lists every service page.
   c.navigation.header.items = [
     { label: 'Home', href: '/', children: [] },
     { label: 'Services', href: '/residential', children: [
-      { label: 'Residential', href: '/residential' },
-      { label: 'Commercial', href: '/commercial-services' },
+      { label: 'House washing', href: SERVICE_PAGE_PATHS.houseWashing },
+      { label: 'Roof cleaning', href: SERVICE_PAGE_PATHS.roofCleaning },
+      { label: 'Driveway & concrete cleaning', href: SERVICE_PAGE_PATHS.concreteCleaning },
+      { label: 'Deck & fence cleaning', href: SERVICE_PAGE_PATHS.deckFenceCleaning },
+      { label: 'Gutter cleaning', href: SERVICE_PAGE_PATHS.gutterCleaning },
+      { label: 'All residential services', href: '/residential' },
+      { label: 'Commercial pressure washing', href: '/commercial-services' },
       { label: 'Service area', href: '/service-area' },
     ] },
     { label: 'Our work', href: '/gallery', children: [] },
@@ -491,6 +451,19 @@ export function buildRedesign(live: SiteContent): SiteContent {
   c.pages.contact = contactPage(c.pages.contact, c);
   c.pages.serviceArea = serviceAreaPage(c.pages.serviceArea, c);
   c.pages.articles = articlesPage(c.pages.articles);
-  for (const k of Object.keys(c.pages) as (keyof SiteContent['pages'])[]) c.pages[k].chrome = { ...c.pages[k].chrome, header: 'default', footer: 'default' };
+  Object.assign(c.pages, servicePages(c));
+  for (const [, page] of pageEntries(c)) page.chrome = { ...page.chrome, header: 'default', footer: 'default' };
   return c;
+}
+
+/** Where each service in the services list should link. */
+function serviceHref(name: string): string {
+  const n = name.toLowerCase();
+  if (n.includes('commercial') || n.includes('power')) return '/commercial-services';
+  if (n.includes('roof')) return SERVICE_PAGE_PATHS.roofCleaning;
+  if (n.includes('gutter')) return SERVICE_PAGE_PATHS.gutterCleaning;
+  if (n.includes('deck') || n.includes('fence')) return SERVICE_PAGE_PATHS.deckFenceCleaning;
+  if (n.includes('concrete') || n.includes('driveway')) return SERVICE_PAGE_PATHS.concreteCleaning;
+  if (n.includes('house') || n.includes('soft')) return SERVICE_PAGE_PATHS.houseWashing;
+  return '/residential';
 }

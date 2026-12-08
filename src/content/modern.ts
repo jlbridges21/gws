@@ -35,6 +35,8 @@ export const MHeroSchema = z.object({
   type: z.literal('mHero'),
   data: z.object({
     variant: z.enum(['home', 'page']).default('page'),
+    /** Shorter banner so the next section (e.g. the quote form) starts higher on the page. */
+    compact: z.boolean().default(false),
     heading: z.string(),
     subheading: z.string().optional(),
     background: Image,
@@ -187,7 +189,15 @@ export const MGallerySchema = z.object({
 export const MPostsSchema = z.object({
   ...base,
   type: z.literal('mPosts'),
-  data: z.object({ heading: z.string(), intro: z.string().optional(), limit: z.number().int().min(1).max(12).default(3), button: Link.optional(), tone: ModernToneSchema.default('white') }),
+  data: z.object({
+    heading: z.string(),
+    intro: z.string().optional(),
+    limit: z.number().int().min(1).max(12).default(3),
+    /** Show these articles (by slug) instead of the newest ones. */
+    postSlugs: z.array(z.string()).default([]),
+    button: Link.optional(),
+    tone: ModernToneSchema.default('white'),
+  }),
 });
 
 export const MTextSchema = z.object({

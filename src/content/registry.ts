@@ -1,5 +1,5 @@
 import type { PageKey, SectionType, SiteContent } from './schema';
-import { PAGE_KEYS } from './schema';
+import { pageEntries } from './schema';
 import { normalizePath } from './paths';
 import { MODERN_SECTION_SPECS } from './modern-registry';
 
@@ -258,6 +258,11 @@ export const PAGE_REGISTRY: Record<PageKey, PageSpec> = {
   contact: { key: 'contact', label: 'Contact Us', path: '/contact-us', templateDriven: false },
   serviceArea: { key: 'serviceArea', label: 'Our Service Area', path: '/service-area', templateDriven: false },
   articles: { key: 'articles', label: 'Articles', path: '/articles', templateDriven: false },
+  houseWashing: { key: 'houseWashing', label: 'Service: House Washing', path: '/house-washing', templateDriven: false },
+  roofCleaning: { key: 'roofCleaning', label: 'Service: Roof Cleaning', path: '/roof-cleaning', templateDriven: false },
+  concreteCleaning: { key: 'concreteCleaning', label: 'Service: Driveway & Concrete Cleaning', path: '/driveway-concrete-cleaning', templateDriven: false },
+  deckFenceCleaning: { key: 'deckFenceCleaning', label: 'Service: Deck & Fence Cleaning', path: '/deck-fence-cleaning', templateDriven: false },
+  gutterCleaning: { key: 'gutterCleaning', label: 'Service: Gutter Cleaning', path: '/gutter-cleaning', templateDriven: false },
 };
 
 /** Pages generated from collections (edited through the collection, not as sections). */
@@ -366,8 +371,7 @@ export function validateForPublish(content: SiteContent): PublishIssue[] {
   const galleryIds = new Set(content.collections.gallery.map((g) => g.id));
   const formKeys = new Set(Object.keys(content.forms));
 
-  for (const key of PAGE_KEYS) {
-    const page = content.pages[key];
+  for (const [key, page] of pageEntries(content)) {
     const base = `pages.${key}`;
     if (blank(page.seo.title)) add(`${base}.seo.title`, `${PAGE_REGISTRY[key].label}: a search title is required.`);
     if (blank(page.seo.description)) warn(`${base}.seo.description`, `${PAGE_REGISTRY[key].label}: a search description is recommended.`);
@@ -451,8 +455,8 @@ export function validateForPublish(content: SiteContent): PublishIssue[] {
 
   // Static pages must not collide with each other.
   const seen = new Map<string, string>();
-  for (const key of PAGE_KEYS) {
-    const path = normalizePath(content.pages[key].path);
+  for (const [key, page] of pageEntries(content)) {
+    const path = normalizePath(page.path);
     if (seen.has(path)) add(`pages.${key}.path`, `${PAGE_REGISTRY[key].label} uses the same address as ${seen.get(path)}.`);
     seen.set(path, PAGE_REGISTRY[key].label);
   }

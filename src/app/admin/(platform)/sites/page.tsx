@@ -8,7 +8,7 @@ import { formatDateTime, formatRelative } from '@/lib/format';
 import { siteUrl } from '@/lib/env';
 import { buttonVariants } from '@/components/ui/button';
 import { VersionBadge } from '@/components/cms/version-badge';
-import { AddRedesignDraftButton, CreateDraftButton, ImportOriginalButton } from './overview-actions';
+import { AddRedesignDraftButton, CreateDraftButton, ImportOriginalButton, UpdateRedesignDraftButton } from './overview-actions';
 import { REDESIGN_DRAFT_NAME } from '@/content/redesign/build';
 import { ScaledPreview } from '@/components/cms/scaled-preview';
 
@@ -36,6 +36,12 @@ export default async function SitesOverviewPage() {
 
   const redesign = drafts.find((d) => d.name === REDESIGN_DRAFT_NAME) ?? null;
   const featured = redesign ?? drafts[0] ?? null;
+  // Drafts made before the service pages existed can be upgraded to the latest redesign.
+  let redesignOutdated = false;
+  if (redesign) {
+    const { data: r } = await supabase.from('website_versions').select('servicePath:content->pages->houseWashing->>path').eq('id', redesign.id).maybeSingle();
+    redesignOutdated = !(r as { servicePath?: string | null } | null)?.servicePath;
+  }
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-white px-5 py-4">
@@ -59,6 +65,16 @@ export default async function SitesOverviewPage() {
             <p className="mt-0.5 max-w-2xl text-sm text-slate-600">A redesigned website with motion, before-and-after sliders, refreshed copy and 25 new local SEO articles for Tupelo and Oxford. It’s added as a draft — nothing changes on the live website until you publish it.</p>
           </div>
           <AddRedesignDraftButton />
+        </div>
+      )}
+
+      {redesign && redesignOutdated && (
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-dashed border-primary/30 bg-primary/5 px-5 py-4">
+          <div className="min-w-0">
+            <h2 className="text-sm font-semibold">An improved redesign is available</h2>
+            <p className="mt-0.5 max-w-2xl text-sm text-slate-600">Adds dedicated pages for house washing, roof cleaning, driveway and concrete, deck and fence, and gutter cleaning, plus search improvements, better city pages and design fixes. Your edits to this draft would be replaced. The live website doesn’t change.</p>
+          </div>
+          <UpdateRedesignDraftButton id={redesign.id} />
         </div>
       )}
 
